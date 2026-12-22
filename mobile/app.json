@@ -11,6 +11,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.ronit02.nutribuddy",
       "adaptiveIcon": {
         "backgroundColor": "#286B4F",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -35,6 +36,11 @@
       "expo-router",
       "expo-sqlite",
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c822cd8c-c909-4732-b6e3-ceeaaed04b16"
+      }
+    }
   }
 }

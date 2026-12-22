@@ -5,7 +5,8 @@
       "developmentClient": false,
       "environment": "preview",
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "image": "latest"
       }
     }
   }
