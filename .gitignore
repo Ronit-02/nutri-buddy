@@ -1,0 +1,48 @@
+# Dependencies and generated app output
+node_modules/
+.expo/
+dist/
+dist-native-check/
+web-build/
+*.tsbuildinfo
+*.apk
+*.aab
+*.ipa
+
+# Local credentials and deployment files
+.env
+.env.*
+!.env.example
+.deployment/
+credentials.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+
+# Local tool settings and logs
+.claude/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated test output
+test-results/
+playwright-report/
+
+# Local design experiments, planning files and assistant instructions
+/design-preview/
+/SYSTEM_DESIGN.md
+/docs/INTERACTION_AUDIT.md
+/docs/STUDIO_DESIGN.md
+/mobile/public/redesign-options.html
+/mobile/public/redesign-assets/
+/mobile/scripts/capture-design.cjs
+/mobile/scripts/capture-redesign-options.cjs
+/mobile/scripts/check-precision-layout.cjs
+/mobile/AGENTS.md
+/mobile/CLAUDE.md

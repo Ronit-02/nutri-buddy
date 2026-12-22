@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!src/
+!src/server.mjs
+!src/analysis.mjs
+!data/
+!data/foods.json

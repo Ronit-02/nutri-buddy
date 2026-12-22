@@ -1,0 +1,31 @@
+export const colors = {
+  background: "#F4F5ED",
+  paper: "#FFFEFA",
+  ink: "#213A2A",
+  muted: "#60715F",
+  line: "#DCE4D4",
+  accent: "#347552",
+  accentDark: "#285C40",
+  accentSoft: "#EAF1DF",
+  subtle: "#EFF2E8",
+  secondary: "#4F6951",
+  track: "#E2E9D9",
+  deep: "#193F34",
+  sage: "#D4E5B8",
+  onDeep: "#F5F9EF",
+  onDeepMuted: "#C0D2BF",
+  protein: "#367452",
+  carbs: "#9B6B25",
+  fat: "#876293",
+  water: "#4C8490",
+  waterBackground: "#EDF5F4",
+  waterLine: "#C8DDDD",
+  danger: "#A2453C",
+};
+
+export const fonts = {
+  regular: "DMSans_400Regular",
+  medium: "DMSans_500Medium",
+  semibold: "DMSans_600SemiBold",
+  bold: "DMSans_700Bold",
+};

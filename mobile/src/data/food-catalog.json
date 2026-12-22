@@ -1,0 +1,1347 @@
+{
+  "version": "usda-sr-legacy-expanded-v1-2026-12-17",
+  "retrievedAt": "2026-12-17T18:29:21.040Z",
+  "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central. SR Legacy. Public domain.",
+  "provenance": {
+    "downloadUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "foodCsvSha256": "de8b0390058db4f102368c9fbdfde144790b480ff4cb0507c0e060ef99805dee",
+    "nutrientCsvSha256": "6d07e6fc062b09750c4d95112be5a5cdb56a2346efcfd0c96b7a7d705812d4bd",
+    "nutrientIds": {
+      "1003": [
+        "protein",
+        "g"
+      ],
+      "1004": [
+        "fat",
+        "g"
+      ],
+      "1005": [
+        "carbs",
+        "g"
+      ],
+      "1008": [
+        "calories",
+        "kcal"
+      ],
+      "1079": [
+        "fiber",
+        "g"
+      ]
+    },
+    "nutrientBasisGrams": 100
+  },
+  "foods": [
+    {
+      "id": "cooked_white_rice",
+      "name": "White rice, cooked",
+      "notes": "Cooked, plain; excludes added oil.",
+      "aliases": [
+        "chawal",
+        "cooked rice"
+      ],
+      "per100g": {
+        "fiber": 0.4,
+        "protein": 2.69,
+        "fat": 0.28,
+        "carbs": 28.17,
+        "calories": 130
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 168878,
+        "description": "Rice, white, long-grain, regular, enriched, cooked",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/168878/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "plain_boiled_lentils",
+      "name": "Lentils, boiled plain",
+      "notes": "Cooked, boiled without salt; not a prepared dal recipe.",
+      "aliases": [
+        "masoor",
+        "dal plain",
+        "lentil"
+      ],
+      "per100g": {
+        "carbs": 20.13,
+        "calories": 116,
+        "protein": 9.02,
+        "fiber": 7.9,
+        "fat": 0.38
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 172421,
+        "description": "Lentils, mature seeds, cooked, boiled, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "plain_whole_milk_yogurt",
+      "name": "Plain whole-milk yogurt",
+      "notes": "Plain whole-milk yogurt; not sweetened or Greek yogurt.",
+      "aliases": [
+        "curd",
+        "dahi",
+        "yoghurt"
+      ],
+      "per100g": {
+        "calories": 61,
+        "protein": 3.47,
+        "fiber": 0,
+        "fat": 3.25,
+        "carbs": 4.66
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171284,
+        "description": "Yogurt, plain, whole milk",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "hard_boiled_egg",
+      "name": "Egg, hard-boiled",
+      "notes": "Whole egg, hard-boiled; edible portion without shell.",
+      "aliases": [
+        "anda",
+        "boiled egg"
+      ],
+      "per100g": {
+        "fiber": 0,
+        "calories": 155,
+        "protein": 12.58,
+        "fat": 10.61,
+        "carbs": 1.12
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173424,
+        "description": "Egg, whole, cooked, hard-boiled",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173424/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_banana",
+      "name": "Banana",
+      "notes": "Raw, edible portion without peel.",
+      "aliases": [
+        "kela"
+      ],
+      "per100g": {
+        "carbs": 22.84,
+        "calories": 89,
+        "fiber": 2.6,
+        "protein": 1.09,
+        "fat": 0.33
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173944,
+        "description": "Bananas, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_avocado",
+      "name": "Avocado",
+      "notes": "Raw, edible flesh without skin or stone.",
+      "aliases": [],
+      "per100g": {
+        "protein": 2,
+        "fiber": 6.7,
+        "fat": 14.66,
+        "carbs": 8.53,
+        "calories": 160
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171705,
+        "description": "Avocados, raw, all commercial varieties",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive oil",
+      "notes": "Pure olive oil; add only when it is not already included in the selected food.",
+      "aliases": [],
+      "per100g": {
+        "fat": 100,
+        "carbs": 0,
+        "calories": 884,
+        "protein": 0,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171413,
+        "description": "Oil, olive, salad or cooking",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_oats",
+      "name": "Oats, dry",
+      "notes": "Dry, unprepared rolled/quick oats; weigh before adding water or milk.",
+      "aliases": [
+        "rolled oats",
+        "oatmeal dry"
+      ],
+      "per100g": {
+        "fiber": 10.1,
+        "fat": 6.52,
+        "carbs": 67.7,
+        "calories": 379,
+        "protein": 13.15
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173904,
+        "description": "Cereals, oats, regular and quick, not fortified, dry",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "cooked_oats",
+      "name": "Oatmeal, cooked with water",
+      "notes": "Cooked with water, no salt; excludes milk, sugar and toppings.",
+      "aliases": [
+        "porridge plain",
+        "oats cooked"
+      ],
+      "per100g": {
+        "protein": 2.54,
+        "fiber": 1.7,
+        "fat": 1.52,
+        "carbs": 12,
+        "calories": 71
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173905,
+        "description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173905/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "cooked_brown_rice",
+      "name": "Brown rice, cooked",
+      "notes": "Long-grain, cooked; excludes added oil.",
+      "aliases": [
+        "brown chawal"
+      ],
+      "per100g": {
+        "fiber": 1.6,
+        "protein": 2.74,
+        "fat": 0.97,
+        "carbs": 25.58,
+        "calories": 123
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169704,
+        "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169704/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "whole_wheat_flour",
+      "name": "Whole-wheat flour, dry",
+      "notes": "Dry whole-grain wheat flour; use flour weight, not cooked roti weight.",
+      "aliases": [
+        "atta",
+        "gehun flour"
+      ],
+      "per100g": {
+        "fat": 2.5,
+        "carbs": 71.97,
+        "calories": 340,
+        "protein": 13.21,
+        "fiber": 10.7
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 168893,
+        "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/168893/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "plain_chapati",
+      "name": "Chapati / roti, commercial plain",
+      "notes": "USDA commercially prepared plain chapati; homemade flour, oil and water may differ.",
+      "aliases": [
+        "chapati",
+        "roti",
+        "phulka"
+      ],
+      "per100g": {
+        "fat": 7.45,
+        "carbs": 46.36,
+        "calories": 297,
+        "protein": 11.25,
+        "fiber": 4.9
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171844,
+        "description": "Bread, chapati or roti, plain, commercially prepared",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171844/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "whole_wheat_chapati",
+      "name": "Chapati / roti, commercial whole-wheat",
+      "notes": "Commercial frozen whole-wheat chapati reference; not a measured homemade recipe.",
+      "aliases": [
+        "whole wheat roti"
+      ],
+      "per100g": {
+        "fiber": 9.7,
+        "protein": 7.85,
+        "carbs": 46.13,
+        "calories": 299,
+        "fat": 9.2
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 174075,
+        "description": "Bread, chapati or roti, whole wheat, commercially prepared, frozen",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/174075/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "plain_naan",
+      "name": "Naan, commercial plain",
+      "notes": "Commercial refrigerated plain naan; excludes extra butter or ghee.",
+      "aliases": [
+        "naan bread"
+      ],
+      "per100g": {
+        "protein": 9.62,
+        "fiber": 2.2,
+        "fat": 5.65,
+        "carbs": 50.43,
+        "calories": 291
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171845,
+        "description": "Bread, naan, plain, commercially prepared, refrigerated",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171845/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "chickpea_flour",
+      "name": "Chickpea flour, dry",
+      "notes": "Dry besan; not prepared chilla or pakora. Weigh flour before cooking.",
+      "aliases": [
+        "besan",
+        "gram flour"
+      ],
+      "per100g": {
+        "carbs": 57.82,
+        "calories": 387,
+        "protein": 22.39,
+        "fiber": 10.8,
+        "fat": 6.69
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 174288,
+        "description": "Chickpea flour (besan)",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/174288/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "whole_wheat_bread",
+      "name": "Whole-wheat bread",
+      "notes": "Commercially prepared; excludes spreads and fillings.",
+      "aliases": [
+        "brown bread",
+        "wholegrain bread"
+      ],
+      "per100g": {
+        "fat": 3.5,
+        "carbs": 42.71,
+        "calories": 252,
+        "protein": 12.45,
+        "fiber": 6
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 172688,
+        "description": "Bread, whole-wheat, commercially prepared",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/172688/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "white_bread",
+      "name": "White bread",
+      "notes": "Commercially prepared; excludes spreads and fillings.",
+      "aliases": [
+        "plain bread"
+      ],
+      "per100g": {
+        "fiber": 2.7,
+        "fat": 3.33,
+        "carbs": 49.42,
+        "calories": 266,
+        "protein": 8.85
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 174924,
+        "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/174924/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_chickpeas",
+      "name": "Chickpeas, boiled plain",
+      "notes": "Cooked and boiled without salt; excludes curry gravy and oil.",
+      "aliases": [
+        "chana",
+        "chole plain",
+        "kabuli chana",
+        "garbanzo"
+      ],
+      "per100g": {
+        "fiber": 7.6,
+        "carbs": 27.42,
+        "calories": 164,
+        "fat": 2.59,
+        "protein": 8.86
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173757,
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173757/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_kidney_beans",
+      "name": "Red kidney beans, boiled plain",
+      "notes": "Cooked and boiled without salt; not a prepared rajma curry.",
+      "aliases": [
+        "rajma plain",
+        "kidney beans"
+      ],
+      "per100g": {
+        "carbs": 22.8,
+        "calories": 127,
+        "fat": 0.5,
+        "protein": 8.67,
+        "fiber": 7.4
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 175194,
+        "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/175194/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_mung_beans",
+      "name": "Mung beans, boiled plain",
+      "notes": "Mature whole mung beans cooked without salt; not a split-dal recipe.",
+      "aliases": [
+        "moong",
+        "mung",
+        "green gram"
+      ],
+      "per100g": {
+        "carbs": 19.15,
+        "calories": 105,
+        "fat": 0.38,
+        "protein": 7.02,
+        "fiber": 7.6
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 174257,
+        "description": "Mung beans, mature seeds, cooked, boiled, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/174257/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_pigeon_peas",
+      "name": "Pigeon peas, boiled plain",
+      "notes": "Mature red gram cooked without salt; excludes tadka and extra oil.",
+      "aliases": [
+        "toor",
+        "arhar",
+        "tur dal",
+        "red gram"
+      ],
+      "per100g": {
+        "fiber": 6.7,
+        "fat": 0.38,
+        "carbs": 23.25,
+        "calories": 121,
+        "protein": 6.76
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 172437,
+        "description": "Pigeon peas (red gram), mature seeds, cooked, boiled, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/172437/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "whole_milk",
+      "name": "Whole milk, 3.25% fat",
+      "notes": "Fluid whole milk, vitamin D added; not buffalo milk or milk powder. Portion in grams.",
+      "aliases": [
+        "doodh",
+        "cow milk"
+      ],
+      "per100g": {
+        "fat": 3.25,
+        "carbs": 4.8,
+        "calories": 61,
+        "fiber": 0,
+        "protein": 3.15
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171265,
+        "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "reduced_fat_milk",
+      "name": "Milk, 2% fat",
+      "notes": "Fluid reduced-fat milk with vitamins A and D. Portion in grams.",
+      "aliases": [
+        "reduced fat milk"
+      ],
+      "per100g": {
+        "protein": 3.3,
+        "fiber": 0,
+        "carbs": 4.8,
+        "calories": 50,
+        "fat": 1.98
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171267,
+        "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171267/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "firm_tofu",
+      "name": "Tofu, firm",
+      "notes": "Raw firm tofu prepared with calcium sulfate; excludes frying oil or sauce.",
+      "aliases": [
+        "soy tofu"
+      ],
+      "per100g": {
+        "fiber": 2.3,
+        "carbs": 2.78,
+        "calories": 144,
+        "protein": 17.27,
+        "fat": 8.72
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 172475,
+        "description": "Tofu, raw, firm, prepared with calcium sulfate",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/172475/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "roasted_chicken_breast",
+      "name": "Chicken breast, roasted",
+      "notes": "Cooked meat only, without skin or bone; excludes sauces and extra oil.",
+      "aliases": [
+        "chicken cooked",
+        "chicken breast"
+      ],
+      "per100g": {
+        "fat": 3.57,
+        "carbs": 0,
+        "calories": 165,
+        "protein": 31.02,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171477,
+        "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "cooked_salmon",
+      "name": "Atlantic salmon, cooked",
+      "notes": "Farmed Atlantic salmon cooked with dry heat; edible portion, no added sauce.",
+      "aliases": [
+        "fish salmon"
+      ],
+      "per100g": {
+        "fat": 12.35,
+        "carbs": 0,
+        "protein": 22.1,
+        "fiber": 0,
+        "calories": 206
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 175168,
+        "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_egg",
+      "name": "Egg, raw",
+      "notes": "Whole raw egg, edible portion without shell; not fried egg.",
+      "aliases": [
+        "anda raw"
+      ],
+      "per100g": {
+        "calories": 143,
+        "protein": 12.56,
+        "fat": 9.51,
+        "carbs": 0.72,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171287,
+        "description": "Egg, whole, raw, fresh",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "notes": "Plain almonds; edible kernels, not honey-coated or roasted in oil.",
+      "aliases": [
+        "badam"
+      ],
+      "per100g": {
+        "protein": 21.15,
+        "fiber": 12.5,
+        "fat": 49.93,
+        "carbs": 21.55,
+        "calories": 579
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170567,
+        "description": "Nuts, almonds",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "cashews",
+      "name": "Cashews, raw",
+      "notes": "Raw cashew kernels; not fried or salted.",
+      "aliases": [
+        "kaju"
+      ],
+      "per100g": {
+        "protein": 18.22,
+        "fat": 43.85,
+        "carbs": 30.19,
+        "calories": 553,
+        "fiber": 3.3
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170162,
+        "description": "Nuts, cashew nuts, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170162/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "roasted_peanuts",
+      "name": "Peanuts, dry-roasted",
+      "notes": "Dry-roasted without salt; edible kernels, not oil-fried.",
+      "aliases": [
+        "moongphali",
+        "groundnuts"
+      ],
+      "per100g": {
+        "fiber": 8.4,
+        "protein": 24.35,
+        "carbs": 21.26,
+        "calories": 587,
+        "fat": 49.66
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173806,
+        "description": "Peanuts, all types, dry-roasted, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173806/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut butter, smooth",
+      "notes": "Generic smooth peanut butter; check your package for brand-specific values.",
+      "aliases": [
+        "groundnut butter"
+      ],
+      "per100g": {
+        "fat": 49.54,
+        "fiber": 5.7,
+        "protein": 21.93,
+        "carbs": 23.98,
+        "calories": 588
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 174294,
+        "description": "Peanut Butter, smooth (Includes foods for USDA's Food Distribution Program)",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/174294/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "chia_seeds",
+      "name": "Chia seeds, dry",
+      "notes": "Dry seeds; weigh before soaking.",
+      "aliases": [
+        "chia"
+      ],
+      "per100g": {
+        "protein": 16.54,
+        "fiber": 34.4,
+        "fat": 30.74,
+        "carbs": 42.12,
+        "calories": 486
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170554,
+        "description": "Seeds, chia seeds, dried",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170554/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "flax_seeds",
+      "name": "Flax seeds",
+      "notes": "Dry flaxseed, edible portion.",
+      "aliases": [
+        "alsi",
+        "linseed"
+      ],
+      "per100g": {
+        "fat": 42.16,
+        "fiber": 27.3,
+        "protein": 18.29,
+        "carbs": 28.88,
+        "calories": 534
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169414,
+        "description": "Seeds, flaxseed",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169414/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_potato",
+      "name": "Potato, boiled without skin",
+      "notes": "Cooked flesh, boiled without salt; excludes butter, oil and skin.",
+      "aliases": [
+        "aloo boiled"
+      ],
+      "per100g": {
+        "carbs": 20.01,
+        "calories": 86,
+        "fat": 0.1,
+        "protein": 1.71,
+        "fiber": 1.8
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170440,
+        "description": "Potatoes, boiled, cooked without skin, flesh, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170440/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_sweet_potato",
+      "name": "Sweet potato, boiled",
+      "notes": "Cooked without skin; excludes added sugar and fat.",
+      "aliases": [
+        "shakarkand"
+      ],
+      "per100g": {
+        "carbs": 17.72,
+        "calories": 76,
+        "protein": 1.37,
+        "fiber": 2.5,
+        "fat": 0.14
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 168484,
+        "description": "Sweet potato, cooked, boiled, without skin",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/168484/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_spinach",
+      "name": "Spinach, boiled",
+      "notes": "Cooked, drained, without salt; not a palak paneer recipe.",
+      "aliases": [
+        "palak plain"
+      ],
+      "per100g": {
+        "carbs": 3.75,
+        "fat": 0.26,
+        "protein": 2.97,
+        "fiber": 2.4,
+        "calories": 23
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 168463,
+        "description": "Spinach, cooked, boiled, drained, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/168463/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_tomato",
+      "name": "Tomato, raw",
+      "notes": "Red ripe tomato, edible portion; not tomato sauce.",
+      "aliases": [
+        "tamatar"
+      ],
+      "per100g": {
+        "carbs": 3.89,
+        "calories": 18,
+        "fat": 0.2,
+        "fiber": 1.2,
+        "protein": 0.88
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170457,
+        "description": "Tomatoes, red, ripe, raw, year round average",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_onion",
+      "name": "Onion, raw",
+      "notes": "Raw edible onion; not fried onion.",
+      "aliases": [
+        "pyaz",
+        "pyaaz"
+      ],
+      "per100g": {
+        "fat": 0.1,
+        "carbs": 9.34,
+        "calories": 40,
+        "protein": 1.1,
+        "fiber": 1.7
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170000,
+        "description": "Onions, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_carrot",
+      "name": "Carrot, raw",
+      "notes": "Raw edible carrot, no dressing.",
+      "aliases": [
+        "gajar"
+      ],
+      "per100g": {
+        "protein": 0.93,
+        "fat": 0.24,
+        "carbs": 9.58,
+        "calories": 41,
+        "fiber": 2.8
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170393,
+        "description": "Carrots, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_broccoli",
+      "name": "Broccoli, boiled",
+      "notes": "Cooked, drained, without salt; excludes butter or sauce.",
+      "aliases": [],
+      "per100g": {
+        "fat": 0.41,
+        "fiber": 3.3,
+        "protein": 2.38,
+        "carbs": 7.18,
+        "calories": 35
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169967,
+        "description": "Broccoli, cooked, boiled, drained, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169967/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "boiled_cauliflower",
+      "name": "Cauliflower, boiled",
+      "notes": "Cooked, drained, without salt; not aloo gobi.",
+      "aliases": [
+        "gobi plain"
+      ],
+      "per100g": {
+        "carbs": 4.11,
+        "calories": 23,
+        "fiber": 2.3,
+        "protein": 1.84,
+        "fat": 0.45
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170397,
+        "description": "Cauliflower, cooked, boiled, drained, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170397/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_cucumber",
+      "name": "Cucumber, raw with peel",
+      "notes": "Raw cucumber including edible peel, no dressing.",
+      "aliases": [
+        "kheera",
+        "kakdi"
+      ],
+      "per100g": {
+        "carbs": 3.63,
+        "calories": 15,
+        "fat": 0.11,
+        "fiber": 0.5,
+        "protein": 0.65
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 168409,
+        "description": "Cucumber, with peel, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "cooked_green_peas",
+      "name": "Green peas, cooked",
+      "notes": "Frozen peas cooked, boiled and drained without salt.",
+      "aliases": [
+        "matar",
+        "peas"
+      ],
+      "per100g": {
+        "carbs": 14.26,
+        "protein": 5.15,
+        "fat": 0.27,
+        "fiber": 4.5,
+        "calories": 78
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170017,
+        "description": "Peas, green, frozen, cooked, boiled, drained, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170017/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_apple",
+      "name": "Apple, raw with skin",
+      "notes": "Raw apple with skin; excludes core and stem.",
+      "aliases": [
+        "seb"
+      ],
+      "per100g": {
+        "carbs": 13.81,
+        "calories": 52,
+        "fat": 0.17,
+        "fiber": 2.4,
+        "protein": 0.26
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 171688,
+        "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_orange",
+      "name": "Orange",
+      "notes": "Raw orange flesh; excludes peel and seeds.",
+      "aliases": [
+        "santra"
+      ],
+      "per100g": {
+        "fat": 0.12,
+        "carbs": 11.75,
+        "calories": 47,
+        "fiber": 2.4,
+        "protein": 0.94
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169097,
+        "description": "Oranges, raw, all commercial varieties",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_mango",
+      "name": "Mango",
+      "notes": "Raw edible mango flesh, without peel or stone.",
+      "aliases": [
+        "aam"
+      ],
+      "per100g": {
+        "fat": 0.38,
+        "protein": 0.82,
+        "fiber": 1.6,
+        "carbs": 14.98,
+        "calories": 60
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169910,
+        "description": "Mangos, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_papaya",
+      "name": "Papaya",
+      "notes": "Raw edible flesh, without peel or seeds.",
+      "aliases": [
+        "papita"
+      ],
+      "per100g": {
+        "protein": 0.47,
+        "fiber": 1.7,
+        "fat": 0.26,
+        "carbs": 10.82,
+        "calories": 43
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169926,
+        "description": "Papayas, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169926/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_grapes",
+      "name": "Grapes",
+      "notes": "Red or green European-type grapes, raw edible portion.",
+      "aliases": [
+        "angoor"
+      ],
+      "per100g": {
+        "fat": 0.16,
+        "protein": 0.72,
+        "fiber": 0.9,
+        "carbs": 18.1,
+        "calories": 69
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 174683,
+        "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "raw_strawberries",
+      "name": "Strawberries",
+      "notes": "Raw edible berries, without leaves or added sugar.",
+      "aliases": [],
+      "per100g": {
+        "fat": 0.3,
+        "fiber": 2,
+        "protein": 0.67,
+        "carbs": 7.68,
+        "calories": 32
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 167762,
+        "description": "Strawberries, raw",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "ghee_reference",
+      "name": "Ghee / anhydrous butter oil",
+      "notes": "USDA anhydrous butter oil reference; check your ghee label. Avoid double-counting cooking fat.",
+      "aliases": [
+        "ghee",
+        "clarified butter"
+      ],
+      "per100g": {
+        "fiber": 0,
+        "calories": 876,
+        "carbs": 0,
+        "fat": 99.48,
+        "protein": 0.28
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173412,
+        "description": "Butter oil, anhydrous",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173412/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "canola_oil",
+      "name": "Canola oil",
+      "notes": "Pure oil; add only if not included in the recipe.",
+      "aliases": [
+        "rapeseed oil"
+      ],
+      "per100g": {
+        "fat": 100,
+        "protein": 0,
+        "carbs": 0,
+        "calories": 884,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 172336,
+        "description": "Oil, canola",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/172336/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "unsalted_butter",
+      "name": "Butter, unsalted",
+      "notes": "Unsalted butter; not ghee or margarine.",
+      "aliases": [
+        "makhan"
+      ],
+      "per100g": {
+        "calories": 717,
+        "fat": 81.11,
+        "carbs": 0.06,
+        "protein": 0.85,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173430,
+        "description": "Butter, without salt",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173430/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "granulated_sugar",
+      "name": "Sugar, granulated",
+      "notes": "Dry white granulated sugar.",
+      "aliases": [
+        "cheeni",
+        "sugar"
+      ],
+      "per100g": {
+        "protein": 0,
+        "fat": 0,
+        "calories": 387,
+        "carbs": 99.98,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 169655,
+        "description": "Sugars, granulated",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "cumin_seed",
+      "name": "Cumin seeds",
+      "notes": "Dry cumin seeds; weigh the amount actually used.",
+      "aliases": [
+        "jeera"
+      ],
+      "per100g": {
+        "protein": 17.81,
+        "fiber": 10.5,
+        "fat": 22.27,
+        "carbs": 44.24,
+        "calories": 375
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 170923,
+        "description": "Spices, cumin seed",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/170923/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "turmeric_powder",
+      "name": "Turmeric, ground",
+      "notes": "Dry ground turmeric; not fresh turmeric root.",
+      "aliases": [
+        "haldi"
+      ],
+      "per100g": {
+        "fat": 3.25,
+        "carbs": 67.14,
+        "calories": 312,
+        "protein": 9.68,
+        "fiber": 22.7
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 172231,
+        "description": "Spices, turmeric, ground",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/172231/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    },
+    {
+      "id": "drinking_water",
+      "name": "Drinking water",
+      "notes": "Plain tap drinking water; portion in grams.",
+      "aliases": [
+        "water",
+        "pani"
+      ],
+      "per100g": {
+        "fat": 0,
+        "carbs": 0,
+        "calories": 0,
+        "protein": 0,
+        "fiber": 0
+      },
+      "source": {
+        "name": "USDA FoodData Central",
+        "fdcId": 173647,
+        "description": "Beverages, water, tap, drinking",
+        "dataType": "SR Legacy",
+        "url": "https://fdc.nal.usda.gov/food-details/173647/nutrients",
+        "publicationDate": "2019-04-01"
+      }
+    }
+  ]
+}

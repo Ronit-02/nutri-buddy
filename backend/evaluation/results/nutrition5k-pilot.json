@@ -1,0 +1,1087 @@
+{
+  "schemaVersion": 1,
+  "dataset": "Nutrition5k",
+  "source": "https://github.com/google-research-datasets/Nutrition5k",
+  "attribution": "Thames et al., Nutrition5k, CVPR 2021. Images converted from PNG to JPEG at quality 0.75; no labels or reference values sent to the model.",
+  "selection": "Pilot v1: official RGB test split with overhead RGB; SHA-256 ranking using seed nutribuddy-pilot-v1; 3 dishes with 1–3 ingredients, 3 with 4–7, 2 with 8+; timestamps at least 600 seconds apart. Selection fixed before predictions. Not representative of Indian home cooking.",
+  "manifestSha256": "a52383ed8dcc10249d1e1a13c35ca94a6a01e95bc5d320a6a0c1c3cd3f59ef71",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "ingredient-per-gram-v1",
+  "startedAt": "2026-12-17T18:31:46.656Z",
+  "updatedAt": "2026-12-17T18:32:32.288Z",
+  "limits": "Small single-run diagnostic pilot, not a release accuracy claim. No Indian home-cooking ground truth is included. Failures count against completion; percentage metrics exclude zero reference values and disclose sample counts. No automatic retries or model changes.",
+  "results": [
+    {
+      "id": "dish_1558641200",
+      "success": true,
+      "elapsedMs": 4081,
+      "reference": {
+        "calories": 3.28,
+        "grams": 8,
+        "fat": 0.016,
+        "carbs": 0.8,
+        "protein": 0.072
+      },
+      "prediction": {
+        "calories": 14,
+        "protein": 0.32,
+        "carbs": 3.28,
+        "fat": 0.08,
+        "fiber": 1.12,
+        "grams": 40
+      },
+      "foods": [
+        {
+          "name": "Sliced Carrots",
+          "grams": 40,
+          "ingredients": [
+            {
+              "name": "Carrots",
+              "grams": 40,
+              "inferred": false,
+              "assumption": "Visible cooked or steamed carrot slices on a plate.",
+              "perGram": {
+                "calories": 0.35,
+                "protein": 0.008,
+                "carbs": 0.082,
+                "fat": 0.002,
+                "fiber": 0.028
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 191,
+        "totalTokenCount": 1677
+      }
+    },
+    {
+      "id": "dish_1558376801",
+      "success": true,
+      "elapsedMs": 3090,
+      "reference": {
+        "calories": 4.2,
+        "grams": 15,
+        "fat": 0.06,
+        "carbs": 0.795,
+        "protein": 0.33
+      },
+      "prediction": {
+        "calories": 5.5,
+        "protein": 0.375,
+        "carbs": 1.02,
+        "fat": 0.055,
+        "fiber": 0.44,
+        "grams": 20
+      },
+      "foods": [
+        {
+          "name": "Leafy Green and Carrot Salad",
+          "grams": 20,
+          "ingredients": [
+            {
+              "name": "Mixed leafy greens",
+              "grams": 15,
+              "inferred": false,
+              "assumption": "Visible leafy green vegetable portion",
+              "perGram": {
+                "calories": 0.23,
+                "protein": 0.022,
+                "carbs": 0.036,
+                "fat": 0.003,
+                "fiber": 0.02
+              }
+            },
+            {
+              "name": "Carrot sticks",
+              "grams": 5,
+              "inferred": false,
+              "assumption": "Visible shredded carrot pieces",
+              "perGram": {
+                "calories": 0.41,
+                "protein": 0.009,
+                "carbs": 0.096,
+                "fat": 0.002,
+                "fiber": 0.028
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 307,
+        "totalTokenCount": 1793
+      }
+    },
+    {
+      "id": "dish_1557937079",
+      "success": true,
+      "elapsedMs": 2537,
+      "reference": {
+        "calories": 146.069992,
+        "grams": 27,
+        "fat": 11.339999,
+        "carbs": 0.378,
+        "protein": 9.99
+      },
+      "prediction": {
+        "calories": 135.25,
+        "protein": 9.25,
+        "carbs": 0.25,
+        "fat": 10.5,
+        "fiber": 0,
+        "grams": 25
+      },
+      "foods": [
+        {
+          "name": "Cooked Bacon",
+          "grams": 25,
+          "ingredients": [
+            {
+              "name": "Pan-cooked pork bacon rashers",
+              "grams": 25,
+              "inferred": false,
+              "assumption": "Visible cooked bacon strips, roughly two standard slices.",
+              "perGram": {
+                "calories": 5.41,
+                "protein": 0.37,
+                "carbs": 0.01,
+                "fat": 0.42,
+                "fiber": 0
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 191,
+        "totalTokenCount": 1677
+      }
+    },
+    {
+      "id": "dish_1567007814",
+      "success": true,
+      "elapsedMs": 4981,
+      "reference": {
+        "calories": 73,
+        "grams": 152,
+        "fat": 0.398,
+        "carbs": 17.92,
+        "protein": 1.109
+      },
+      "prediction": {
+        "calories": 69,
+        "protein": 1.2,
+        "carbs": 17.105,
+        "fat": 0.425,
+        "fiber": 3.265,
+        "grams": 165
+      },
+      "foods": [
+        {
+          "name": "Mixed Fruit Salad",
+          "grams": 165,
+          "ingredients": [
+            {
+              "name": "Strawberries",
+              "grams": 40,
+              "inferred": false,
+              "assumption": "Visible sliced and whole strawberries",
+              "perGram": {
+                "calories": 0.32,
+                "protein": 0.007,
+                "carbs": 0.077,
+                "fat": 0.003,
+                "fiber": 0.02
+              }
+            },
+            {
+              "name": "Blueberries",
+              "grams": 20,
+              "inferred": false,
+              "assumption": "Visible fresh blueberries",
+              "perGram": {
+                "calories": 0.57,
+                "protein": 0.007,
+                "carbs": 0.145,
+                "fat": 0.003,
+                "fiber": 0.024
+              }
+            },
+            {
+              "name": "Cantaloupe Melon",
+              "grams": 50,
+              "inferred": false,
+              "assumption": "Visible chopped cantaloupe pieces",
+              "perGram": {
+                "calories": 0.34,
+                "protein": 0.008,
+                "carbs": 0.082,
+                "fat": 0.002,
+                "fiber": 0.009
+              }
+            },
+            {
+              "name": "Pineapple",
+              "grams": 40,
+              "inferred": false,
+              "assumption": "Visible fresh pineapple chunks",
+              "perGram": {
+                "calories": 0.5,
+                "protein": 0.005,
+                "carbs": 0.131,
+                "fat": 0.001,
+                "fiber": 0.014
+              }
+            },
+            {
+              "name": "Raspberries",
+              "grams": 15,
+              "inferred": false,
+              "assumption": "Visible fresh raspberries and blackberries cluster",
+              "perGram": {
+                "calories": 0.52,
+                "protein": 0.012,
+                "carbs": 0.119,
+                "fat": 0.007,
+                "fiber": 0.065
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 650,
+        "totalTokenCount": 2136
+      }
+    },
+    {
+      "id": "dish_1558639555",
+      "success": true,
+      "elapsedMs": 7475,
+      "reference": {
+        "calories": 156.049011,
+        "grams": 320,
+        "fat": 1.278,
+        "carbs": 38.18,
+        "protein": 2.725
+      },
+      "prediction": {
+        "calories": 196.8,
+        "protein": 3.81,
+        "carbs": 48.54,
+        "fat": 1.34,
+        "fiber": 8.48,
+        "grams": 420
+      },
+      "foods": [
+        {
+          "name": "Whole Apple",
+          "grams": 150,
+          "ingredients": [
+            {
+              "name": "Apple",
+              "grams": 150,
+              "inferred": false,
+              "assumption": "One medium whole apple visible.",
+              "perGram": {
+                "calories": 0.52,
+                "protein": 0.003,
+                "carbs": 0.14,
+                "fat": 0.002,
+                "fiber": 0.024
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cantaloupe Chunks",
+          "grams": 120,
+          "ingredients": [
+            {
+              "name": "Cantaloupe",
+              "grams": 120,
+              "inferred": false,
+              "assumption": "Diced cantaloupe pieces visible on the plate.",
+              "perGram": {
+                "calories": 0.34,
+                "protein": 0.008,
+                "carbs": 0.082,
+                "fat": 0.002,
+                "fiber": 0.009
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sliced Carrots",
+          "grams": 100,
+          "ingredients": [
+            {
+              "name": "Carrot",
+              "grams": 100,
+              "inferred": false,
+              "assumption": "Sliced cooked or steamed carrots visible.",
+              "perGram": {
+                "calories": 0.35,
+                "protein": 0.008,
+                "carbs": 0.082,
+                "fat": 0.002,
+                "fiber": 0.028
+              }
+            }
+          ]
+        },
+        {
+          "name": "Corn Cob Slice",
+          "grams": 50,
+          "ingredients": [
+            {
+              "name": "Sweet Corn",
+              "grams": 50,
+              "inferred": false,
+              "assumption": "One corn cob cross-section slice visible.",
+              "perGram": {
+                "calories": 0.86,
+                "protein": 0.032,
+                "carbs": 0.19,
+                "fat": 0.012,
+                "fiber": 0.02
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 660,
+        "totalTokenCount": 2146
+      }
+    },
+    {
+      "id": "dish_1562168696",
+      "success": true,
+      "elapsedMs": 7630,
+      "reference": {
+        "calories": 95.114838,
+        "grams": 141,
+        "fat": 2.474677,
+        "carbs": 18.134903,
+        "protein": 1.705
+      },
+      "prediction": {
+        "calories": 91.6,
+        "protein": 1.075,
+        "carbs": 11.5,
+        "fat": 5.34,
+        "fiber": 2.455,
+        "grams": 145
+      },
+      "foods": [
+        {
+          "name": "Mixed Green Salad",
+          "grams": 40,
+          "ingredients": [
+            {
+              "name": "Romaine lettuce",
+              "grams": 35,
+              "inferred": false,
+              "assumption": "Visible fresh lettuce leaves",
+              "perGram": {
+                "calories": 0.17,
+                "protein": 0.012,
+                "carbs": 0.033,
+                "fat": 0.003,
+                "fiber": 0.021
+              }
+            },
+            {
+              "name": "Olive oil dressing",
+              "grams": 5,
+              "inferred": true,
+              "assumption": "Standard light dressing assumption for greens",
+              "perGram": {
+                "calories": 8.84,
+                "protein": 0,
+                "carbs": 0,
+                "fat": 1,
+                "fiber": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fruit Mix",
+          "grams": 105,
+          "ingredients": [
+            {
+              "name": "Strawberries",
+              "grams": 40,
+              "inferred": false,
+              "assumption": "Fresh sliced strawberries",
+              "perGram": {
+                "calories": 0.32,
+                "protein": 0.007,
+                "carbs": 0.077,
+                "fat": 0.003,
+                "fiber": 0.02
+              }
+            },
+            {
+              "name": "Blueberries",
+              "grams": 25,
+              "inferred": false,
+              "assumption": "Fresh blueberries",
+              "perGram": {
+                "calories": 0.57,
+                "protein": 0.007,
+                "carbs": 0.145,
+                "fat": 0.003,
+                "fiber": 0.024
+              }
+            },
+            {
+              "name": "Honeydew melon",
+              "grams": 40,
+              "inferred": false,
+              "assumption": "Fresh cubed honeydew melon",
+              "perGram": {
+                "calories": 0.36,
+                "protein": 0.005,
+                "carbs": 0.091,
+                "fat": 0.001,
+                "fiber": 0.008
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 667,
+        "totalTokenCount": 2153
+      }
+    },
+    {
+      "id": "dish_1563909580",
+      "success": true,
+      "elapsedMs": 13032,
+      "reference": {
+        "calories": 544.311523,
+        "grams": 361,
+        "fat": 20.122177,
+        "carbs": 74.144119,
+        "protein": 18.481764
+      },
+      "prediction": {
+        "calories": 601.1,
+        "protein": 23.91,
+        "carbs": 77.2,
+        "fat": 22.32,
+        "fiber": 7.14,
+        "grams": 420
+      },
+      "foods": [
+        {
+          "name": "Cheese and Tomato Flatbread",
+          "grams": 140,
+          "ingredients": [
+            {
+              "name": "Flatbread crust",
+              "grams": 80,
+              "inferred": true,
+              "assumption": "Standard flatbread or pizza crust base",
+              "perGram": {
+                "calories": 2.7,
+                "protein": 0.08,
+                "carbs": 0.5,
+                "fat": 0.04,
+                "fiber": 0.02
+              }
+            },
+            {
+              "name": "Mozzarella cheese",
+              "grams": 40,
+              "inferred": false,
+              "assumption": "",
+              "perGram": {
+                "calories": 2.8,
+                "protein": 0.28,
+                "carbs": 0.02,
+                "fat": 0.17,
+                "fiber": 0
+              }
+            },
+            {
+              "name": "Tomato sauce",
+              "grams": 20,
+              "inferred": true,
+              "assumption": "Standard pizza or marinara sauce spread underneath cheese",
+              "perGram": {
+                "calories": 0.3,
+                "protein": 0.01,
+                "carbs": 0.06,
+                "fat": 0,
+                "fiber": 0.01
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sauteed Green Beans",
+          "grams": 125,
+          "ingredients": [
+            {
+              "name": "Green beans",
+              "grams": 120,
+              "inferred": false,
+              "assumption": "",
+              "perGram": {
+                "calories": 0.31,
+                "protein": 0.018,
+                "carbs": 0.07,
+                "fat": 0.001,
+                "fiber": 0.027
+              }
+            },
+            {
+              "name": "Cooking oil",
+              "grams": 5,
+              "inferred": true,
+              "assumption": "Inferred oil used for sauteing green beans",
+              "perGram": {
+                "calories": 8.84,
+                "protein": 0,
+                "carbs": 0,
+                "fat": 1,
+                "fiber": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Green Leafy Salad",
+          "grams": 55,
+          "ingredients": [
+            {
+              "name": "Spinach",
+              "grams": 50,
+              "inferred": false,
+              "assumption": "",
+              "perGram": {
+                "calories": 0.23,
+                "protein": 0.029,
+                "carbs": 0.036,
+                "fat": 0.004,
+                "fiber": 0.022
+              }
+            },
+            {
+              "name": "Olive oil dressing",
+              "grams": 5,
+              "inferred": true,
+              "assumption": "Light dressing or oil drizzled on greens",
+              "perGram": {
+                "calories": 8.84,
+                "protein": 0,
+                "carbs": 0,
+                "fat": 1,
+                "fiber": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yellow Rice",
+          "grams": 100,
+          "ingredients": [
+            {
+              "name": "Cooked yellow rice",
+              "grams": 100,
+              "inferred": true,
+              "assumption": "Seasoned rice cooked with oil/butter and spices",
+              "perGram": {
+                "calories": 1.3,
+                "protein": 0.025,
+                "carbs": 0.25,
+                "fat": 0.02,
+                "fiber": 0.01
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 1072,
+        "totalTokenCount": 2558
+      }
+    },
+    {
+      "id": "dish_1561147944",
+      "success": true,
+      "elapsedMs": 2732,
+      "reference": {
+        "calories": 42.371025,
+        "grams": 34,
+        "fat": 3.643008,
+        "carbs": 2.258935,
+        "protein": 0.820393
+      },
+      "prediction": {
+        "calories": 25,
+        "protein": 0.5,
+        "carbs": 1.25,
+        "fat": 2.075,
+        "fiber": 0.5,
+        "grams": 30
+      },
+      "foods": [
+        {
+          "name": "Mixed Greens Salad",
+          "grams": 30,
+          "ingredients": [
+            {
+              "name": "Mixed salad greens",
+              "grams": 25,
+              "inferred": false,
+              "assumption": "Visible leafy greens and shredded carrots on the plate",
+              "perGram": {
+                "calories": 0.2,
+                "protein": 0.02,
+                "carbs": 0.03,
+                "fat": 0.003,
+                "fiber": 0.02
+              }
+            },
+            {
+              "name": "Salad dressing",
+              "grams": 5,
+              "inferred": true,
+              "assumption": "Assumed a light vinaigrette dressing coating the greens",
+              "perGram": {
+                "calories": 4,
+                "protein": 0,
+                "carbs": 0.1,
+                "fat": 0.4,
+                "fiber": 0
+              }
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "promptTokenCount": 1486,
+        "candidatesTokenCount": 307,
+        "totalTokenCount": 1793
+      }
+    }
+  ],
+  "summary": {
+    "attempted": 8,
+    "completed": 8,
+    "failed": 0,
+    "completionPercent": 100,
+    "metrics": {
+      "calories": {
+        "samples": 8,
+        "percentageSamples": 8,
+        "meanAbsoluteError": 18.1582,
+        "meanAbsolutePercentageError": 56.4886,
+        "medianAbsolutePercentageError": 18.2737,
+        "weightedAbsolutePercentageError": 13.6477,
+        "meanSignedError": 9.2317,
+        "densityWeightedAbsolutePercentageError": 6.4639
+      },
+      "protein": {
+        "samples": 8,
+        "percentageSamples": 8,
+        "meanAbsoluteError": 1.0735,
+        "meanAbsolutePercentageError": 64.8606,
+        "medianAbsolutePercentageError": 33.1605,
+        "weightedAbsolutePercentageError": 24.3737,
+        "meanSignedError": 0.6509,
+        "densityWeightedAbsolutePercentageError": 4.5024
+      },
+      "carbs": {
+        "samples": 8,
+        "percentageSamples": 8,
+        "meanAbsoluteError": 3.0885,
+        "meanAbsolutePercentageError": 61.1524,
+        "medianAbsolutePercentageError": 31.0822,
+        "weightedAbsolutePercentageError": 16.19,
+        "meanSignedError": 0.9418,
+        "densityWeightedAbsolutePercentageError": 17.1036
+      },
+      "fat": {
+        "samples": 8,
+        "percentageSamples": 8,
+        "meanAbsoluteError": 0.9536,
+        "meanAbsolutePercentageError": 74.6407,
+        "medianAbsolutePercentageError": 9.6279,
+        "weightedAbsolutePercentageError": 19.3969,
+        "meanSignedError": 0.3504,
+        "densityWeightedAbsolutePercentageError": 10.1053
+      },
+      "grams": {
+        "samples": 8,
+        "percentageSamples": 8,
+        "meanAbsoluteError": 27.375,
+        "meanAbsolutePercentageError": 63.9361,
+        "medianAbsolutePercentageError": 14.0541,
+        "weightedAbsolutePercentageError": 20.6994,
+        "meanSignedError": 25.875,
+        "densityWeightedAbsolutePercentageError": null
+      }
+    }
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "dataset": "Nutrition5k",
+    "source": "https://github.com/google-research-datasets/Nutrition5k",
+    "license": "CC BY 4.0",
+    "attribution": "Thames et al., Nutrition5k, CVPR 2021. Images converted from PNG to JPEG at quality 0.75; no labels or reference values sent to the model.",
+    "selection": "Pilot v1: official RGB test split with overhead RGB; SHA-256 ranking using seed nutribuddy-pilot-v1; 3 dishes with 1–3 ingredients, 3 with 4–7, 2 with 8+; timestamps at least 600 seconds apart. Selection fixed before predictions. Not representative of Indian home cooking.",
+    "metadataSha256": {
+      "cafe1": "881df31f27c2343d0ce219964527e0796f6ddadd60701ce6840fa801e8c2a960",
+      "cafe2": "ef9f800d7b9c2e7e9a9e7cda5cbb4cfe51c760a8c1af4c05786ccf051bf5d77d",
+      "rgbTestIds": "560ff0eedb1a2027c21f5da3a4c38a53fa201c87d108e76b11cceaa1d956ac8e"
+    },
+    "preparedAt": "2026-12-17T18:30:43.446Z",
+    "samples": [
+      {
+        "id": "dish_1558641200",
+        "image": "images/dish_1558641200.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558641200/rgb.png",
+        "originalPngSha256": "248ff5abc4591f7369260ba8378a5c0bcdfe011ed9e458a67c7ed184a9ff0015",
+        "jpegSha256": "de1f3fb571e52e6959ace63d4abeb798c3fdb76c5c5352b0579ed417bc28867b",
+        "reference": {
+          "calories": 3.28,
+          "grams": 8,
+          "fat": 0.016,
+          "carbs": 0.8,
+          "protein": 0.072
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000045",
+            "name": "carrot",
+            "grams": 8
+          }
+        ]
+      },
+      {
+        "id": "dish_1558376801",
+        "image": "images/dish_1558376801.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558376801/rgb.png",
+        "originalPngSha256": "02e4e093124b4eca2f64b067b04dcc3538c884543a75a7b0d912f6cbc0d03c09",
+        "jpegSha256": "6bad60efd5f03223b93b565c27fe34552adeb332f763a1da1b3aec3a666a9e84",
+        "reference": {
+          "calories": 4.2,
+          "grams": 15,
+          "fat": 0.06,
+          "carbs": 0.795,
+          "protein": 0.33
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000029",
+            "name": "mixed greens",
+            "grams": 15
+          }
+        ]
+      },
+      {
+        "id": "dish_1557937079",
+        "image": "images/dish_1557937079.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1557937079/rgb.png",
+        "originalPngSha256": "51b9b9da9418f96969a0860e5918e28e37e0c608a0898b85d8035f76c04ba2b4",
+        "jpegSha256": "3c3c53caaf6775e393b773fe4ecbf180b284966d13737e844476a2f65c99520e",
+        "reference": {
+          "calories": 146.069992,
+          "grams": 27,
+          "fat": 11.339999,
+          "carbs": 0.378,
+          "protein": 9.99
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000004",
+            "name": "bacon",
+            "grams": 27
+          }
+        ]
+      },
+      {
+        "id": "dish_1567007814",
+        "image": "images/dish_1567007814.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1567007814/rgb.png",
+        "originalPngSha256": "41d959a79bdf6fc17b2d4e9b6650f1b97c5fcfd3cf4aae1ea7284acddc33bea4",
+        "jpegSha256": "1a141051de5086a7d6c234d592e93dfec240e83c902c77ae879694670048986e",
+        "reference": {
+          "calories": 73,
+          "grams": 152,
+          "fat": 0.398,
+          "carbs": 17.92,
+          "protein": 1.109
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000038",
+            "name": "pineapple",
+            "grams": 46
+          },
+          {
+            "id": "ingr_0000000013",
+            "name": "berries",
+            "grams": 45
+          },
+          {
+            "id": "ingr_0000000040",
+            "name": "raspberries",
+            "grams": 19
+          },
+          {
+            "id": "ingr_0000000037",
+            "name": "cantaloupe",
+            "grams": 42
+          }
+        ]
+      },
+      {
+        "id": "dish_1558639555",
+        "image": "images/dish_1558639555.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558639555/rgb.png",
+        "originalPngSha256": "08ed0e26e65c285826f51c77b15a24c866b2b716ec5f2192bdad29d3216919c8",
+        "jpegSha256": "bbfbac1d26dc7e70aefbb0fd3d31efef35e451afc427b1bc2a3719890fd20993",
+        "reference": {
+          "calories": 156.049011,
+          "grams": 320,
+          "fat": 1.278,
+          "carbs": 38.18,
+          "protein": 2.725
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000037",
+            "name": "cantaloupe",
+            "grams": 97
+          },
+          {
+            "id": "ingr_0000000205",
+            "name": "corn on the cob",
+            "grams": 29
+          },
+          {
+            "id": "ingr_0000000045",
+            "name": "carrot",
+            "grams": 78
+          },
+          {
+            "id": "ingr_0000000054",
+            "name": "apple",
+            "grams": 116
+          }
+        ]
+      },
+      {
+        "id": "dish_1562168696",
+        "image": "images/dish_1562168696.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1562168696/rgb.png",
+        "originalPngSha256": "3ee84cb8faca41ef55d011b27141de0c45e6a80fdeb07d362cb1152ef560ed16",
+        "jpegSha256": "9cf0cf962a541cd24e0e6c1618c7c32434556dbd70886a4b32399accb2fefeb3",
+        "reference": {
+          "calories": 95.114838,
+          "grams": 141,
+          "fat": 2.474677,
+          "carbs": 18.134903,
+          "protein": 1.705
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000040",
+            "name": "raspberries",
+            "grams": 2.064516
+          },
+          {
+            "id": "ingr_0000000338",
+            "name": "vinaigrette",
+            "grams": 2.064516
+          },
+          {
+            "id": "ingr_0000000013",
+            "name": "berries",
+            "grams": 68
+          },
+          {
+            "id": "ingr_0000000294",
+            "name": "granola",
+            "grams": 5.16129
+          },
+          {
+            "id": "ingr_0000000041",
+            "name": "blackberries",
+            "grams": 2.064516
+          },
+          {
+            "id": "ingr_0000000029",
+            "name": "mixed greens",
+            "grams": 20.645161
+          },
+          {
+            "id": "ingr_0000000112",
+            "name": "honeydew melons",
+            "grams": 41
+          }
+        ]
+      },
+      {
+        "id": "dish_1563909580",
+        "image": "images/dish_1563909580.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1563909580/rgb.png",
+        "originalPngSha256": "14e42294b03abbae995cc88f48446a6767c7871f59695777e6cfb5399b867dfd",
+        "jpegSha256": "f9be1c919eed1ac7acd16755e522ba4f5455f24989b501852beab4e7e7df8a9b",
+        "reference": {
+          "calories": 544.311523,
+          "grams": 361,
+          "fat": 20.122177,
+          "carbs": 74.144119,
+          "protein": 18.481764
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000526",
+            "name": "mustard greens",
+            "grams": 8.366014
+          },
+          {
+            "id": "ingr_0000000031",
+            "name": "cucumbers",
+            "grams": 6.692811
+          },
+          {
+            "id": "ingr_0000000032",
+            "name": "tomatoes",
+            "grams": 4.183007
+          },
+          {
+            "id": "ingr_0000000291",
+            "name": "salt",
+            "grams": 0.20915
+          },
+          {
+            "id": "ingr_0000000126",
+            "name": "mustard",
+            "grams": 0.418301
+          },
+          {
+            "id": "ingr_0000000122",
+            "name": "garlic",
+            "grams": 0.627451
+          },
+          {
+            "id": "ingr_0000000194",
+            "name": "fried rice",
+            "grams": 122
+          },
+          {
+            "id": "ingr_0000000011",
+            "name": "cheese pizza",
+            "grams": 88
+          },
+          {
+            "id": "ingr_0000000189",
+            "name": "vinegar",
+            "grams": 3.346405
+          },
+          {
+            "id": "ingr_0000000036",
+            "name": "spinach (raw)",
+            "grams": 33.464054
+          },
+          {
+            "id": "ingr_0000000043",
+            "name": "green beans",
+            "grams": 84.825005
+          },
+          {
+            "id": "ingr_0000000161",
+            "name": "olive oil",
+            "grams": 8.86781
+          }
+        ]
+      },
+      {
+        "id": "dish_1561147944",
+        "image": "images/dish_1561147944.jpg",
+        "imageSourceUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1561147944/rgb.png",
+        "originalPngSha256": "9770cffd0900b22f690327a520a088b93f20f9d4db5f7d59b5344320c6503252",
+        "jpegSha256": "1bb39186a5ff171f8f9e5c0c793c2485e9fcbe0d62d0f7c46b1b01343a203559",
+        "reference": {
+          "calories": 42.371025,
+          "grams": 34,
+          "fat": 3.643008,
+          "carbs": 2.258935,
+          "protein": 0.820393
+        },
+        "ingredients": [
+          {
+            "id": "ingr_0000000161",
+            "name": "olive oil",
+            "grams": 2.81137
+          },
+          {
+            "id": "ingr_0000000126",
+            "name": "mustard",
+            "grams": 0.175711
+          },
+          {
+            "id": "ingr_0000000045",
+            "name": "carrot",
+            "grams": 3.514212
+          },
+          {
+            "id": "ingr_0000000291",
+            "name": "salt",
+            "grams": 0.087855
+          },
+          {
+            "id": "ingr_0000000040",
+            "name": "raspberries",
+            "grams": 3.514212
+          },
+          {
+            "id": "ingr_0000000077",
+            "name": "almonds",
+            "grams": 1.405685
+          },
+          {
+            "id": "ingr_0000000515",
+            "name": "arugula",
+            "grams": 10.542636
+          },
+          {
+            "id": "ingr_0000000189",
+            "name": "vinegar",
+            "grams": 1.405685
+          },
+          {
+            "id": "ingr_0000000517",
+            "name": "chard",
+            "grams": 7.028424
+          },
+          {
+            "id": "ingr_0000000201",
+            "name": "blueberries",
+            "grams": 3.514212
+          }
+        ]
+      }
+    ]
+  }
+}

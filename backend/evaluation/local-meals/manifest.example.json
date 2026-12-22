@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "dataset": "Locally weighed Indian meals — replace with your collection name",
+  "source": "Local measurements; record ingredient sources and cooked batch yield separately",
+  "attribution": "Your own photos and measurements; do not use AI predictions as references",
+  "selection": "Describe how meals were selected before making predictions",
+  "samples": [
+    {
+      "id": "dal-rice-001",
+      "image": "images/dal-rice-001.jpg",
+      "reference": { "calories": null, "protein": null, "carbs": null, "fat": null, "grams": null },
+      "measurementNotes": "Replace all nulls with measured/source-calculated references before running. Include cooking fat, edible serving mass, cooked yield and source versions."
+    }
+  ]
+}

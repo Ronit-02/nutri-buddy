@@ -1,0 +1,12 @@
+{
+  "mealName": "Peanut butter sandwich",
+  "notes": "Illustrative test values; not a measured meal.",
+  "items": [{
+    "name": "Peanut butter sandwich",
+    "notes": "Spread quantity is estimated.",
+    "ingredients": [
+      {"name":"Bread","grams":100,"inferred":false,"assumption":"","perGram":{"calories":2.5,"protein":0.1,"carbs":0.45,"fat":0.04,"fiber":0.06}},
+      {"name":"Peanut butter","grams":80,"inferred":true,"assumption":"Spread amount and type are estimated.","perGram":{"calories":5.9,"protein":0.25,"carbs":0.2,"fat":0.5,"fiber":0.08}}
+    ]
+  }]
+}

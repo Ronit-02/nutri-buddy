@@ -1,0 +1,17 @@
+{
+  "name": "nutri-buddy-analysis",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "node scripts/check-live.mjs",
+    "evaluate:nutrition": "node scripts/evaluate-nutrition.mjs",
+    "evaluate:prepare": "node evaluation/prepare-nutrition5k.mjs",
+    "prepare:northflank": "node scripts/prepare-northflank.mjs",
+    "configure:northflank": "node scripts/configure-northflank-mobile.mjs",
+    "check:northflank": "node scripts/check-northflank.mjs"
+  }
+}
