@@ -38,6 +38,16 @@
       "expo-sqlite",
       "expo-notifications"
     ],
-    "extra": {}
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "48860a04-058a-42c0-a7c6-59eced634a79"
+      }
+    },
+    "owner": "ron-expo"
   }
 }
