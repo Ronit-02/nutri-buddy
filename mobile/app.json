@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Nutri Buddy v2",
-    "slug": "nutri-buddy-v2",
+    "slug": "nutri-buddy",
     "scheme": "nutribuddy-v2",
     "version": "2.0.0",
     "orientation": "portrait",
@@ -45,7 +45,7 @@
         }
       },
       "eas": {
-        "projectId": "48860a04-058a-42c0-a7c6-59eced634a79"
+        "projectId": "c822cd8c-c909-4732-b6e3-ceeaaed04b16"
       }
     },
     "owner": "ron-expo"
