@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 import type { Goals, Meal } from "../data";
 import { localDate } from "../dates";
-import { emptySnapshot, normalizePreferences } from "./model";
+import { emptySnapshot, migrateSavedMeals, normalizePreferences } from "./model";
 import { syncMealReminders } from "../services/reminders";
 import type { ReminderStatus } from "../reminders";
 import type { Preferences, TrackerSnapshot, TrackerStore } from "./model";
 import { openTrackerStore } from "./tracker-store";
+import { trackerValue, type ExtraTracker } from "../trackers";
 
 export function useTrackerStorage() {
   const [state, setState] = useState(emptySnapshot);
@@ -16,10 +17,14 @@ export function useTrackerStorage() {
   const [today, setToday] = useState(localDate);
   const [reminderStatus, setReminderStatus] = useState<ReminderStatus>("checking");
   const queue = useRef<Promise<unknown>>(Promise.resolve());
-  const acceptSnapshot = useCallback((snapshot: TrackerSnapshot) => {
+  const acceptSnapshot = useCallback((loaded: TrackerSnapshot) => {
+    // Older saved-meal ids become copies; write them back once so they no longer depend on the diary.
+    const { state: snapshot, changed } = migrateSavedMeals(loaded);
     current.current = snapshot;
     setState(snapshot);
     setReady(true);
+    // Queued like every other write, and saves the latest preferences, so it cannot undo a newer change.
+    if (changed) queue.current = queue.current.then(async () => (await openTrackerStore()).savePreferences(current.current.preferences)).catch(() => { /* Converted again on the next load. */ });
   }, []);
   useEffect(() => {
     let active = true;
@@ -72,11 +77,26 @@ export function useTrackerStorage() {
       await store.saveGoals(goals);
       update({ ...current.current, goals });
     }),
+    saveConfiguration: (goals: Goals, preferences: Preferences) => write(async (store) => {
+      const next = normalizePreferences({...preferences, reminders: current.current.preferences.reminders, reminderTimes: current.current.preferences.reminderTimes});
+      await store.saveConfiguration(goals, next);
+      update({...current.current, goals, preferences: next});
+    }),
     changeWater: (amount: number) => write(async (store) => {
       const date = localDate();
       const glasses = Math.max(0, (current.current.waterByDate[date] ?? 0) + amount);
       await store.saveWater(date, glasses);
       update({ ...current.current, waterByDate: { ...current.current.waterByDate, [date]: glasses } });
+      setToday(date);
+    }),
+    /** Sets today's value for one tracker; null clears it. */
+    setTracker: (id: ExtraTracker, value: number | null) => write(async (store) => {
+      const date = localDate(), day = { ...(current.current.trackersByDate[date] ?? {}) };
+      if (value === null) delete day[id]; else day[id] = trackerValue(id, value);
+      await store.saveTrackerDay(date, day);
+      const trackersByDate = { ...current.current.trackersByDate };
+      if (Object.keys(day).length) trackersByDate[date] = day; else delete trackersByDate[date];
+      update({ ...current.current, trackersByDate });
       setToday(date);
     }),
     savePreferences: (preferences: Preferences) => write(async (store) => {

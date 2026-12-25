@@ -11,6 +11,7 @@ export default function DiaryRoute() {
       onMeal={tracker.selectMeal}
       onAdd={tracker.addMeal}
       onDateChange={tracker.setDiaryDate}
+      selectedDate={tracker.diaryDate}
     />
   );
 }

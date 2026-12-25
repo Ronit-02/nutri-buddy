@@ -1,19 +1,20 @@
 {
   "expo": {
-    "name": "Nutri Buddy",
-    "slug": "nutri-buddy",
-    "scheme": "nutribuddy",
-    "version": "1.0.0",
+    "name": "Nutri Buddy v2",
+    "slug": "nutri-buddy-v2",
+    "scheme": "nutribuddy-v2",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ronit02.nutribuddy.v2"
     },
     "android": {
-      "package": "com.ronit02.nutribuddy",
+      "package": "com.ronit02.nutribuddy.v2",
       "adaptiveIcon": {
-        "backgroundColor": "#286B4F",
+        "backgroundColor": "#FFB58A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -37,10 +38,6 @@
       "expo-sqlite",
       "expo-notifications"
     ],
-    "extra": {
-      "eas": {
-        "projectId": "c822cd8c-c909-4732-b6e3-ceeaaed04b16"
-      }
-    }
+    "extra": {}
   }
 }

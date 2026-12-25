@@ -15,7 +15,7 @@ const result = {
 
 async function databaseMeals(page) {
   return page.evaluate(() => new Promise((resolve, reject) => {
-    const operation = indexedDB.open("nutribuddy", 1);
+    const operation = indexedDB.open("nutribuddy-v2");
     operation.onerror = () => reject(operation.error);
     operation.onsuccess = () => {
       const db = operation.result;
@@ -35,7 +35,7 @@ async function main() {
     let markDelayed;
     const delayedStarted = new Promise((resolve) => { markDelayed = resolve; });
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.route("**:3001/analyze", async (route) => {
+    await page.route("**/analyze", async (route) => {
       const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "content-type": "application/json" };
       if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers });
       calls++;
@@ -51,11 +51,11 @@ async function main() {
       }
       return route.fulfill({ status: 200, headers, body: JSON.stringify(result) });
     });
-    await page.goto(process.env.PREVIEW_URL || "http://localhost:8081", { waitUntil: "networkidle", timeout: 120000 });
-    await expect(page.getByText("Daily overview", { exact: true })).toBeVisible();
+    await page.goto(process.env.PREVIEW_URL || "http://localhost:8082", { waitUntil: "networkidle", timeout: 120000 });
+    await expect(page.getByRole("button", { name: "Home", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Add a meal", exact: true }).first().click();
     const chooser = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Choose photo", exact: true }).click();
+    await page.getByRole("button", { name: "Choose a photo", exact: true }).click();
     await (await chooser).setFiles(path.resolve(__dirname, "../assets/meals/breakfast.jpg"));
     await expect(page.getByRole("button", { name: "Analyze meal", exact: true })).toBeVisible();
     assert.equal(calls, 0, "A photo must not be uploaded before the user chooses analysis");
@@ -82,7 +82,7 @@ async function main() {
     await expect(page.getByText("376 kcal", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Save meal", exact: true }).click();
     await expect(page.getByText("Meal saved", { exact: true }).last()).toBeVisible();
-    await page.getByRole("button", { name: "Back to overview", exact: true }).click();
+    await page.getByRole("button", { name: "Back to home", exact: true }).click();
     await expect(page.getByText("376", { exact: true }).first()).toBeVisible();
     const stored = (await databaseMeals(page))[0];
     assert.equal(stored.nutritionStatus, "estimated");
@@ -91,7 +91,7 @@ async function main() {
     assert.equal(stored.items[0].quantity, 200);
     await page.reload({ waitUntil: "networkidle" });
     await expect(page.getByText("376", { exact: true }).first()).toBeVisible();
-    await page.getByRole("button", { name: "Diary", exact: true }).click();
+    await page.getByRole("button", { name: "Meal log", exact: true }).click();
     await page.getByRole("button", { name: "View My reviewed meal", exact: true }).click();
     await expect(page.getByText("Photo-assisted estimate · Reviewed portions and sourced food records.", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Close meal detail", exact: true }).click();
@@ -99,14 +99,14 @@ async function main() {
     // Save another photo without analysis, then analyze the existing record in place.
     await page.getByRole("button", { name: "Add a meal", exact: true }).first().click();
     const nextChooser = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Choose photo", exact: true }).click();
+    await page.getByRole("button", { name: "Choose a photo", exact: true }).click();
     await (await nextChooser).setFiles(path.resolve(__dirname, "../assets/meals/lunch.jpg"));
     await page.getByRole("textbox", { name: "Meal name", exact: true }).fill("Saved pending photo");
     await page.getByRole("button", { name: "Save draft", exact: true }).click();
     await expect(page.getByText("Saved in Nutri Buddy", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Back to overview", exact: true }).click();
+    await page.getByRole("button", { name: "Back to home", exact: true }).click();
     const pending = (await databaseMeals(page)).find((meal) => meal.name === "Saved pending photo");
-    await page.getByRole("button", { name: "Diary", exact: true }).click();
+    await page.getByRole("button", { name: "Meal log", exact: true }).click();
     await page.getByRole("button", { name: "View Saved pending photo", exact: true }).click();
     await page.getByRole("button", { name: "Continue draft", exact: true }).click();
     await page.getByRole("button", { name: "Analyze meal", exact: true }).click();
@@ -124,11 +124,11 @@ async function main() {
     assert.equal(updated.name, pending.name);
     assert.equal(updated.nutritionStatus, "estimated");
     assert.equal(updated.calories, 311);
-    await page.getByRole("button", { name: "Back to overview", exact: true }).click();
-    await expect(page.getByText("Daily overview", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Back to home", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Home", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Add a meal", exact: true }).first().click();
     const canceledChooser = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Choose photo", exact: true }).click();
+    await page.getByRole("button", { name: "Choose a photo", exact: true }).click();
     await (await canceledChooser).setFiles(path.resolve(__dirname, "../assets/meals/breakfast.jpg"));
     await page.getByRole("textbox", { name: "Meal name", exact: true }).fill("Canceled analysis photo");
     mode = "delay";
@@ -141,7 +141,7 @@ async function main() {
     await page.getByRole("button", { name: "Save draft", exact: true }).click();
     await expect(page.getByText("Saved in Nutri Buddy", { exact: true })).toBeVisible();
     releaseDelayed();
-    await page.getByRole("button", { name: "Back to overview", exact: true }).click();
+    await page.getByRole("button", { name: "Back to home", exact: true }).click();
     const canceled = (await databaseMeals(page)).find((meal) => meal.name === "Canceled analysis photo");
     assert.equal(canceled.nutritionStatus, "pending");
     assert.equal(canceled.analysis, undefined);

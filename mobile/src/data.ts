@@ -39,6 +39,7 @@ export type Goals = {
   protein: number;
   carbs: number;
   fat: number;
+  fiber: number;
 };
 
 export const mealImages = {
@@ -98,6 +99,7 @@ export const initialGoals: Goals = {
   protein: 140,
   carbs: 300,
   fat: 70,
+  fiber: 30,
 };
 
 export const totalNutrients = (meals: Meal[]): Nutrients => {

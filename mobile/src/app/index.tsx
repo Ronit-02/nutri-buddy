@@ -13,12 +13,13 @@ export default function OverviewRoute() {
       water={tracker.water}
       changeWater={tracker.changeWater}
       display={tracker.preferences.overview}
+      goalSettings={tracker.preferences}
       onAdd={tracker.addMeal}
       onMeal={tracker.selectMeal}
       onDiary={() => tracker.navigate("Diary")}
       onProgress={() => tracker.navigate("Progress")}
       onGoals={tracker.openGoals}
-      onSettings={() => tracker.navigate("Profile")}
+      onSettings={tracker.openSettings}
     />
   );
 }

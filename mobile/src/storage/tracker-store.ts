@@ -14,7 +14,7 @@ export function openTrackerStore(): Promise<TrackerStore> {
         if (!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(key)) throw new Error("Invalid saved photo name.");
         return new File(directory, key);
       };
-      const db = await openDatabaseAsync("nutribuddy.db");
+      const db = await openDatabaseAsync("nutribuddy-v2.db");
       try {
         return await createSqliteStore(db, {
           async save(id, uri) {

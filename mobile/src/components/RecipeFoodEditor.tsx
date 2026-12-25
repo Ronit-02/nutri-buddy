@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { MotionPressable as Pressable } from "./Motion";
 import { ChevronDown, ChevronUp, Plus } from "lucide-react-native";
 import { colors as c, fonts as f } from "../theme";
 import { foodPortionValues, nutritionText } from "../nutrition";
@@ -11,7 +12,7 @@ import { FoodEditorHeader } from "./FoodEditorHeader";
 import { changeIngredientAmount, IngredientEditor, ingredientDraft, ingredientDraftError, ingredientFromDraft } from "./IngredientEditor";
 import type { IngredientDraft } from "./IngredientEditor";
 
-export function RecipeFoodEditor({ row, catalog, image, adding, focusField, onApply, onBack, onRemove, actionTitle, onChooseFood }: FoodEditorProps) {
+export function RecipeFoodEditor({ row, catalog, image, adding, focusField, onApply, onBack, onRemove, actionTitle, onChooseFood, onReplace }: FoodEditorProps) {
   const [drafts, setDrafts] = useState(() => {
     const recipe = Math.abs(recipeNutrition(row.recipe!).grams - Number(row.grams)) > 0.000001 ? scaleRecipe(row.recipe!, Number(row.grams)) : row.recipe!;
     return recipe.ingredients.map((ingredient, index) => ingredientDraft(ingredient, String(index)));
@@ -60,21 +61,22 @@ export function RecipeFoodEditor({ row, catalog, image, adding, focusField, onAp
         <NutritionFields values={values} onChange={(key, text) => { setOverrides({ ...values, [key]: text }); setOverride(true); }} focusField={focusField} fieldRef={fieldRef} />
         {override && <View style={s.override}><Text style={s.overrideText}>Your totals are in use.</Text><Pressable accessibilityRole="button" onPress={() => setOverride(false)} style={s.reset}><Text style={s.resetText}>Use ingredient totals</Text></Pressable></View>}
       </View>
-      <View style={{ gap: 11 }}><View style={u.between}><Text style={s.heading}>Ingredients ({drafts.length})</Text><Pressable accessibilityRole="button" accessibilityLabel="Add ingredient" disabled={drafts.length >= 12} onPress={() => { const next = ingredientDraft({ name: "", grams: 100, perGram: {}, inferred: false, assumption: "", nutritionEdited: true }, String(nextId.current++)); updateDrafts([...drafts, next]); setExpanded(next.id); }} style={s.add}><Plus size={15} color={c.accent} /><Text style={s.addText}>Add</Text></Pressable></View>
+      <View style={{ gap: 11 }}><View style={u.between}><Text style={s.heading}>Ingredients ({drafts.length})</Text><Pressable accessibilityRole="button" accessibilityLabel="Add ingredient" disabled={drafts.length >= 12} onPress={() => { const next = ingredientDraft({ name: "", grams: 100, perGram: {}, inferred: false, assumption: "", nutritionEdited: true }, String(nextId.current++)); updateDrafts([...drafts, next]); setExpanded(next.id); }} style={s.add}><Plus strokeWidth={1.5} size={15} color={c.ink} /><Text style={s.addText}>Add</Text></Pressable></View>
         {override && <Text style={s.overrideText}>Ingredient edits won’t replace your custom totals.</Text>}
         {drafts.map(draft => <IngredientEditor key={draft.id} draft={draft} expanded={expanded === draft.id} onToggle={() => setExpanded(expanded === draft.id ? null : draft.id)}
           onChange={next => updateDrafts(drafts.map(previous => previous.id === draft.id ? next : previous))} onRemove={() => { updateDrafts(drafts.filter(previous => previous.id !== draft.id)); setExpanded(null); }} />)}
         {!drafts.length && <Text style={u.small}>Add an ingredient to build this food.</Text>}
       </View>
-      <View><Pressable accessibilityRole="button" accessibilityLabel="Notes & source" accessibilityState={{ expanded: notesOpen }} onPress={() => setNotesOpen(!notesOpen)} style={s.notesToggle}><Text style={u.small}>Notes & source</Text>{notesOpen ? <ChevronUp size={15} color={c.secondary} /> : <ChevronDown size={15} color={c.secondary} />}</Pressable>
+      <View><Pressable accessibilityRole="button" accessibilityLabel="Notes & source" accessibilityState={{ expanded: notesOpen }} onPress={() => setNotesOpen(!notesOpen)} style={s.notesToggle}><Text style={u.small}>Notes & source</Text>{notesOpen ? <ChevronUp size={15} color={c.secondary} /> : <ChevronDown strokeWidth={1.5} size={15} color={c.secondary} />}</Pressable>
         {notesOpen && <View style={{ gap: 12, paddingTop: 13 }}><ReviewField label="Source or notes" value={note} onChange={setNote} placeholder="Add a note" optional maxLength={240} multiline /><Text style={s.fine}>{row.recipe?.model ? "Nutrition estimated from your meal photo." : "Nutrition entered by you."}</Text></View>}
       </View>
+      {onReplace && <Pressable accessibilityRole="button" accessibilityLabel={"Replace food " + row.name} onPress={onReplace} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}><Text style={{ fontFamily: f.semibold, fontSize: 14, color: c.ink, textDecorationLine: "underline" }}>Replace with another food</Text></Pressable>}
     </ScrollView>
     <View style={u.footer}>{Boolean(error) && <Text accessibilityRole="alert" style={[u.error, { marginBottom: 10 }]}>{error}</Text>}<ReviewButton title={actionTitle ?? (adding ? "Add food to meal" : "Save changes")} onPress={apply} /></View>
   </View>;
 }
 const s = StyleSheet.create({
   scroll: { padding: 20, paddingTop: 5, paddingBottom: 26, gap: 19 },
-  fine: { fontFamily: f.regular, fontSize: 11, lineHeight: 17, color: "#637866" }, heading: { fontFamily: f.semibold, fontSize: 15, lineHeight: 22, color: c.ink }, totals: { borderTopWidth: 1, borderTopColor: c.line, paddingTop: 15, gap: 13 },
-  override: { paddingHorizontal: 11, paddingVertical: 6, borderRadius: 8, backgroundColor: "#FBF3E6", borderWidth: 1, borderColor: "#EDDDC1", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }, overrideText: { flexShrink: 1, fontFamily: f.regular, fontSize: 11, lineHeight: 17, color: "#80592C" }, reset: { minHeight: 44, justifyContent: "center" }, resetText: { fontFamily: f.medium, fontSize: 11, color: "#6C592F", textDecorationLine: "underline" }, add: { minHeight: 44, flexDirection: "row", gap: 4, alignItems: "center", paddingHorizontal: 4 }, addText: { fontFamily: f.medium, fontSize: 12, color: c.accent }, notesToggle: { minHeight: 47, borderBottomWidth: 1, borderBottomColor: c.line, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  fine: { fontFamily: f.regular, fontSize: 12, lineHeight: 17, color: "#686868" }, heading: { fontFamily: f.semibold, fontSize: 15, lineHeight: 22, color: c.ink }, totals: { borderTopWidth: 1, borderTopColor: c.line, paddingTop: 15, gap: 13 },
+  override: { paddingHorizontal: 11, paddingVertical: 6, borderRadius: 8, backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#FFF0E6", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }, overrideText: { flexShrink: 1, fontFamily: f.regular, fontSize: 12, lineHeight: 17, color: "#686868" }, reset: { minHeight: 44, justifyContent: "center" }, resetText: { fontFamily: f.medium, fontSize: 12, color: "#686868", textDecorationLine: "underline" }, add: { minHeight: 44, flexDirection: "row", gap: 4, alignItems: "center", paddingHorizontal: 4 }, addText: { fontFamily: f.medium, fontSize: 12, color: c.ink }, notesToggle: { minHeight: 47, borderBottomWidth: 1, borderBottomColor: c.line, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
 });

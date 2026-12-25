@@ -1,11 +1,11 @@
 # Nutri Buddy: one GitHub repository, hosted backend, installed mobile app
 
-The private **`nutri-buddy`** repository stores all source code. Only `backend/` runs on Northflank. The Expo/React Native code in `mobile/` is built into an app installed on your phone.
+The private **`nutri-buddy`** repository stores all source code. Only `backend/` runs on Northflank. The Expo/React Native code in `mobile-v2/` is built into an app installed on your phone.
 
 ```text
 Private GitHub repository: nutri-buddy
   backend/ -> one Northflank Sandbox service
-  mobile/  -> signed mobile build -> installed on your phone
+  mobile-v2/  -> signed mobile build -> installed on your phone
 
 Installed app -- HTTPS --> Northflank backend --> Gemini
 ```
@@ -24,7 +24,7 @@ No BYOC cluster, database, volume, GPU, second service, paid upgrade or custom d
 
 ## 2. Prepare the token and push the original repository root
 
-From the original Nutri Buddy folder containing both `backend/` and `mobile/`:
+From the original Nutri Buddy folder containing both `backend/` and `mobile-v2/`:
 
 ```powershell
 npm --prefix backend run prepare:northflank
@@ -38,7 +38,7 @@ For a new local repository and an empty GitHub repository:
 
 ```powershell
 git init -b main
-git check-ignore backend/.env mobile/.env.local .deployment/northflank-testing.env
+git check-ignore backend/.env mobile-v2/.env.local .deployment/northflank-testing.env
 git add .
 git diff --cached --name-only
 git commit -m "Prepare Nutri Buddy mobile app and hosted testing backend"
@@ -46,7 +46,7 @@ git remote add origin https://github.com/YOUR_USER/nutri-buddy.git
 git push -u origin main
 ```
 
-Replace `YOUR_USER` and complete GitHub authentication if prompted. The staged list should include `backend/`, `mobile/`, `mobile/eas.json` and the root files; it must not include actual `.env` files or `.deployment/`. Keep existing history if this folder is already a repository.
+Replace `YOUR_USER` and complete GitHub authentication if prompted. The staged list should include `backend/`, `mobile-v2/`, `mobile-v2/eas.json` and the root files; it must not include actual `.env` files or `.deployment/`. Keep existing history if this folder is already a repository.
 
 ## 3. Create only the backend service in Northflank
 
@@ -65,7 +65,7 @@ Create a project named `nutri-buddy-testing` in a nearby available Sandbox regio
 | Public HTTP container port | `3001` |
 | HTTP health path | `/health` |
 
-The build context restricts this container to backend files even though GitHub contains the entire app. Do not add a service for `mobile/`.
+The build context restricts this container to backend files even though GitHub contains the entire app. Do not add a service for `mobile-v2/`.
 
 Set these as **runtime variables/secrets**, not build arguments:
 
@@ -97,17 +97,17 @@ npm --prefix backend run check:northflank -- --url https://BACKEND_HOST
 npm --prefix backend run configure:northflank -- --url https://BACKEND_HOST
 ```
 
-The check makes no Gemini request. The configuration command preserves unrelated values and writes the HTTPS URL and testing token to ignored `mobile/.env.local` for local Expo testing. The Gemini key remains server-side.
+The check makes no Gemini request. The configuration command preserves unrelated values and writes the HTTPS URL and testing token to ignored `mobile-v2/.env.local` for local Expo testing. The Gemini key remains server-side.
 
 This revocable testing token is embedded in private mobile builds and is extractable. It is a temporary gate for your personal testing app, not public-production authentication. Keep test builds private.
 
 ## 5. Build an installable app after the backend URL is ready
 
-`mobile/eas.json` includes a **preview** profile for internal distribution, with development-client mode off. Its Android output is an APK with the app JavaScript bundled inside, so normal use does not need Metro or your laptop to stay running.
+`mobile-v2/eas.json` includes a **preview** profile for internal distribution, with development-client mode off. Its Android output is an APK with the app JavaScript bundled inside, so normal use does not need Metro or your laptop to stay running.
 
 For an Android phone:
 
-1. Create/sign in to an Expo account and link this mobile project. Run these from `mobile/`:
+1. Create/sign in to an Expo account and link this mobile project. Run these from `mobile-v2/`:
 
    ```powershell
    npx eas-cli@latest login

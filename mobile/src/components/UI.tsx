@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  Pressable,
   StyleProp,
   StyleSheet,
   Text,
@@ -10,7 +9,8 @@ import {
 } from "react-native";
 import { ArrowUpRight, ChevronRight } from "lucide-react-native";
 import Svg, { Circle } from "react-native-svg";
-import { colors as c, fonts as f } from "../theme";
+import { card, colors as c, fonts as f } from "../theme";
+import { MotionPressable as Pressable } from "./Motion";
 
 export function Label({
   children,
@@ -41,6 +41,7 @@ export function Button({
   secondary = false,
   style,
   disabled = false,
+  accessibilityLabel,
 }: {
   title: string;
   onPress: () => void;
@@ -48,11 +49,12 @@ export function Button({
   secondary?: boolean;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
+  accessibilityLabel?: string;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={title}
+      accessibilityLabel={accessibilityLabel ?? title}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
@@ -121,7 +123,7 @@ export function TextLink({
       {arrow ? (
         <ArrowUpRight size={15} color={c.ink} />
       ) : (
-        <ChevronRight size={15} color={c.ink} />
+        <ChevronRight strokeWidth={1.5} size={15} color={c.ink} />
       )}
     </Pressable>
   );
@@ -129,7 +131,7 @@ export function TextLink({
 
 export function ProgressBar({
   progress,
-  color = c.accent,
+  color = c.progress,
   background = c.track,
   height = 4,
 }: {
@@ -224,7 +226,7 @@ export const typography = StyleSheet.create({
   small: { fontFamily: f.medium, fontSize: 12, color: c.muted, lineHeight: 18 },
   eyebrow: {
     fontFamily: f.semibold,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 1.1,
     color: c.muted,
   },
@@ -236,8 +238,7 @@ const s = StyleSheet.create({
     padding: 20,
     borderRadius: 22,
     backgroundColor: c.paper,
-    borderWidth: 1,
-    borderColor: c.line,
+    ...card,
   },
   button: {
     minHeight: 48,
@@ -257,7 +258,7 @@ const s = StyleSheet.create({
   },
   buttonText: {
     fontFamily: f.semibold,
-    color: c.paper,
+    color: c.ink,
     fontSize: 13,
     flexShrink: 1,
   },
@@ -278,5 +279,5 @@ const s = StyleSheet.create({
     gap: 4,
     paddingVertical: 9,
   },
-  linkText: { fontFamily: f.medium, fontSize: 12, color: c.accent },
+  linkText: { fontFamily: f.medium, fontSize: 12, color: c.ink },
 });

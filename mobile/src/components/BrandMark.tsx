@@ -1,24 +1,26 @@
 import React from "react";
-import Svg, { Path, Rect } from "react-native-svg";
-import { colors } from "../theme";
+import Svg, { G, Path, Rect } from "react-native-svg";
+import { colors as c } from "../theme";
+import logo from "./logo-mark.json";
 
-export function BrandMark({ size = 32, inverse = false }: { size?: number; inverse?: boolean }) {
+// The Nutri Buddy mark (option B as approved): a monoline n with a leaf off its shoulder.
+// Geometry lives in logo-mark.json, shared with Loading.tsx and scripts/render-logo.cjs so every use matches.
+export function LogoGlyph({ color = c.ink, leaf = true, small = false }: { color?: string; leaf?: boolean; small?: boolean }) {
   return (
-    <Svg
-      width={size}
-      height={size}
-      viewBox="0 0 36 36"
-      accessibilityLabel="Nutri Buddy logo"
-    >
-      <Rect x="1" y="1" width="34" height="34" rx="10" fill={inverse ? "transparent" : colors.accentSoft} />
-      <Path
-        d="M8 28V8L24 28V8M21 9C21 4 26 3 30 4C29 9 26 11 21 9Z"
-        fill="none"
-        stroke={inverse ? colors.onDeep : colors.accent}
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-        strokeLinecap="square"
-      />
+    <G transform={small ? logo.transformSmall : logo.transform}>
+      <Path d={logo.n} fill="none" stroke={color} strokeWidth={logo.stroke} strokeLinecap="round" strokeLinejoin="round" />
+      {leaf && <Path d={logo.leaf} fill={color} />}
+    </G>
+  );
+}
+
+export function BrandMark({ size = 28 }: { size?: number; inverse?: boolean }) {
+  // Small sizes use the tighter padding and rounder tile from the approved header preview.
+  const small = size <= 40;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 100 100" accessibilityLabel="Nutri Buddy logo">
+      <Rect width="100" height="100" rx={small ? logo.tileRadiusSmall : logo.tileRadius} fill={c.accent} />
+      <LogoGlyph small={small} />
     </Svg>
   );
 }

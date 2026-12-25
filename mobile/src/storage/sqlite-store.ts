@@ -1,5 +1,6 @@
 import type { Goals } from "../data";
 import { emptySnapshot, mealRecord, normalizePreferences, restoreMeal, validateSnapshot, validateWater } from "./model";
+import { validateTrackerDay } from "../trackers";
 import type { MealRecord, Preferences, TrackerStore } from "./model";
 
 // Kept independent of native modules so the SQL can also be tested against SQLite on disk.
@@ -20,7 +21,7 @@ export interface PhotoStorage {
 export async function createSqliteStore(db: Database, photos: PhotoStorage): Promise<TrackerStore> {
   await db.execAsync("PRAGMA journal_mode = WAL;");
   const version = (await db.getFirstAsync<{ user_version: number }>("PRAGMA user_version"))!.user_version;
-  if (version > 2) throw new Error("This database needs a newer version of Nutri Buddy.");
+  if (version > 3) throw new Error("This database needs a newer version of Nutri Buddy.");
   if (version < 1) {
     try {
       await db.execAsync(`BEGIN IMMEDIATE;
@@ -28,7 +29,8 @@ export async function createSqliteStore(db: Database, photos: PhotoStorage): Pro
         CREATE INDEX meals_by_date ON meals(local_date, logged_at);
         CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
         CREATE TABLE hydration (local_date TEXT PRIMARY KEY NOT NULL, glasses INTEGER NOT NULL CHECK(glasses >= 0));
-        PRAGMA user_version = 2;
+        CREATE TABLE trackers (local_date TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
+        PRAGMA user_version = 3;
         COMMIT;`);
     } catch (error) {
       await db.execAsync("ROLLBACK;").catch(() => undefined);
@@ -43,6 +45,18 @@ export async function createSqliteStore(db: Database, photos: PhotoStorage): Pro
         DROP TABLE hydration;
         ALTER TABLE hydration_v2 RENAME TO hydration;
         PRAGMA user_version = 2;
+        COMMIT;`);
+    } catch (error) {
+      await db.execAsync("ROLLBACK;").catch(() => undefined);
+      throw error;
+    }
+  }
+  // Version 3 adds daily trackers (weight, fruit & veg, coffee & tea, sleep) as one JSON row per date.
+  if (version === 1 || version === 2) {
+    try {
+      await db.execAsync(`BEGIN IMMEDIATE;
+        CREATE TABLE IF NOT EXISTS trackers (local_date TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
+        PRAGMA user_version = 3;
         COMMIT;`);
     } catch (error) {
       await db.execAsync("ROLLBACK;").catch(() => undefined);
@@ -65,6 +79,8 @@ export async function createSqliteStore(db: Database, photos: PhotoStorage): Pro
       }
       const water = await db.getAllAsync<{ local_date: string; glasses: number }>("SELECT local_date, glasses FROM hydration");
       state.waterByDate = Object.fromEntries(water.map((row) => [row.local_date, row.glasses]));
+      const trackers = await db.getAllAsync<{ local_date: string; data: string }>("SELECT local_date, data FROM trackers");
+      state.trackersByDate = Object.fromEntries(trackers.map((row) => [row.local_date, JSON.parse(row.data)]));
       validateSnapshot(state);
       // Retries at startup also remove photos left behind by an interrupted save/delete.
       await photos.cleanup(new Set(records.flatMap((record) => record.photoKey ? [record.photoKey] : []))).catch(() => undefined);
@@ -98,6 +114,17 @@ export async function createSqliteStore(db: Database, photos: PhotoStorage): Pro
       if (record?.photoKey) await photos.remove(record.photoKey).catch(() => undefined);
     },
     saveGoals: (goals: Goals) => setting("goals", goals),
+    async saveConfiguration(goals, preferences) {
+      validateSnapshot({ ...emptySnapshot(), goals, preferences });
+      await db.execAsync('BEGIN IMMEDIATE;');
+      try { await setting('goals', goals); await setting('preferences', normalizePreferences(preferences)); await db.execAsync('COMMIT;'); }
+      catch (error) { await db.execAsync('ROLLBACK;').catch(() => undefined); throw error; }
+    },
+    async saveTrackerDay(date, day) {
+      validateTrackerDay(date, day);
+      if (Object.keys(day).length) await db.runAsync("INSERT INTO trackers(local_date, data) VALUES (?, ?) ON CONFLICT(local_date) DO UPDATE SET data = excluded.data", date, JSON.stringify(day));
+      else await db.runAsync("DELETE FROM trackers WHERE local_date = ?", date);
+    },
     async saveWater(date, glasses) {
       validateWater(date, glasses);
       await db.runAsync("INSERT INTO hydration(local_date, glasses) VALUES (?, ?) ON CONFLICT(local_date) DO UPDATE SET glasses = excluded.glasses", date, glasses);

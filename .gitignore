@@ -3,6 +3,7 @@ node_modules/
 .expo/
 dist/
 dist-native-check/
+dist-production-check/
 web-build/
 *.tsbuildinfo
 *.apk
@@ -39,10 +40,7 @@ playwright-report/
 /SYSTEM_DESIGN.md
 /docs/INTERACTION_AUDIT.md
 /docs/STUDIO_DESIGN.md
-/mobile/public/redesign-options.html
-/mobile/public/redesign-assets/
-/mobile/scripts/capture-design.cjs
-/mobile/scripts/capture-redesign-options.cjs
-/mobile/scripts/check-precision-layout.cjs
-/mobile/AGENTS.md
-/mobile/CLAUDE.md
+/mobile-v2/public/redesign-options.html
+/mobile-v2/public/redesign-assets/
+/mobile-v2/AGENTS.md
+/mobile-v2/CLAUDE.md

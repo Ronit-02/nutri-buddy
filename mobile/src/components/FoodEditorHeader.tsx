@@ -18,7 +18,7 @@ export function FoodEditorHeader({ name, onNameChange, grams, onGramsChange, ima
     <View style={s.portionSection}>
       <View style={s.portionCard}>
         <View style={s.portionCopy}><Text style={s.portionLabel}>Portion you ate</Text><View style={s.source}>
-          {source === "photo" && <Sparkles size={12} color="#69816B" />}
+          {source === "photo" && <Sparkles strokeWidth={1.5} size={12} color="#686868" />}
           <Text style={s.sourceText}>{source === "photo" ? "Photo estimate" : source === "history" ? "From your meals" : source === "library" ? "Food library" : "Entered by you"}</Text>
         </View></View>
         <View style={s.amount}><ReviewField label="Portion you ate" value={grams} onChange={onGramsChange} numeric unit="g" hideLabel /></View>
@@ -30,7 +30,7 @@ export function FoodEditorHeader({ name, onNameChange, grams, onGramsChange, ima
 const s = StyleSheet.create({
   header: { gap: 20 }, identity: { flexDirection: "row", alignItems: "flex-end", gap: 13 }, name: { flex: 1, minWidth: 0 },
   nameInput: { fontFamily: f.medium, fontSize: 17, lineHeight: 23, height: 70, minHeight: 70, paddingHorizontal: 11, paddingVertical: 10 },
-  portionSection: { gap: 8 }, portionCard: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, padding: 13, borderWidth: 1, borderColor: "#E0E8DA", borderRadius: 12, backgroundColor: "#F6F8F2" },
-  portionCopy: { flex: 1, minWidth: 0, gap: 6 }, portionLabel: { fontFamily: f.semibold, fontSize: 13, lineHeight: 19, color: c.ink }, source: { flexDirection: "row", alignItems: "center", gap: 4 }, sourceText: { flexShrink: 1, fontFamily: f.regular, fontSize: 11, lineHeight: 17, color: "#6B7C65" }, amount: { width: 110 },
-  helper: { fontFamily: f.regular, fontSize: 11, lineHeight: 17, color: "#6B7C65", paddingHorizontal: 2 },
+  portionSection: { gap: 8 }, portionCard: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, padding: 13, borderWidth: 1, borderColor: c.line, borderRadius: 12, backgroundColor: c.subtle },
+  portionCopy: { flex: 1, minWidth: 0, gap: 6 }, portionLabel: { fontFamily: f.semibold, fontSize: 13, lineHeight: 19, color: c.ink }, source: { flexDirection: "row", alignItems: "center", gap: 4 }, sourceText: { flexShrink: 1, fontFamily: f.regular, fontSize: 12, lineHeight: 17, color: "#686868" }, amount: { width: 110 },
+  helper: { fontFamily: f.regular, fontSize: 12, lineHeight: 17, color: "#686868", paddingHorizontal: 2 },
 });

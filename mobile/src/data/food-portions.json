@@ -1,0 +1,524 @@
+{
+  "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central. SR Legacy. Public domain.",
+  "source": "FoodData_Central_sr_legacy_food_csv_2018-04/food_portion.csv",
+  "foodPortionCsvSha256": "6332e29da61e13f7bd950b759461af73303c76e8b0e64dc9df4e41d5347cf3d1",
+  "catalogVersion": "usda-sr-legacy-expanded-v1-2026-12-17",
+  "portions": {
+    "cooked_white_rice": [
+      {
+        "label": "cup",
+        "grams": 158
+      }
+    ],
+    "plain_boiled_lentils": [
+      {
+        "label": "cup",
+        "grams": 198
+      },
+      {
+        "label": "tbsp",
+        "grams": 12.3
+      }
+    ],
+    "plain_whole_milk_yogurt": [
+      {
+        "label": "container",
+        "grams": 170
+      },
+      {
+        "label": "cup",
+        "grams": 245
+      },
+      {
+        "label": "½ container",
+        "grams": 113
+      }
+    ],
+    "hard_boiled_egg": [
+      {
+        "label": "large",
+        "grams": 50
+      },
+      {
+        "label": "cup",
+        "grams": 136
+      },
+      {
+        "label": "tbsp",
+        "grams": 8.5
+      }
+    ],
+    "raw_banana": [
+      {
+        "label": "medium",
+        "grams": 118
+      },
+      {
+        "label": "cup",
+        "grams": 150
+      },
+      {
+        "label": "extra small",
+        "grams": 81
+      }
+    ],
+    "raw_avocado": [
+      {
+        "label": "avocado",
+        "grams": 201
+      },
+      {
+        "label": "cup",
+        "grams": 146
+      }
+    ],
+    "olive_oil": [
+      {
+        "label": "cup",
+        "grams": 216
+      },
+      {
+        "label": "tbsp",
+        "grams": 13.5
+      }
+    ],
+    "raw_oats": [
+      {
+        "label": "cup",
+        "grams": 81
+      }
+    ],
+    "cooked_oats": [
+      {
+        "label": "cup",
+        "grams": 234
+      },
+      {
+        "label": "tbsp",
+        "grams": 14.6
+      }
+    ],
+    "cooked_brown_rice": [
+      {
+        "label": "cup",
+        "grams": 202
+      }
+    ],
+    "whole_wheat_flour": [
+      {
+        "label": "cup",
+        "grams": 120
+      }
+    ],
+    "plain_chapati": [
+      {
+        "label": "piece",
+        "grams": 68
+      }
+    ],
+    "whole_wheat_chapati": [
+      {
+        "label": "piece",
+        "grams": 43
+      }
+    ],
+    "plain_naan": [
+      {
+        "label": "piece",
+        "grams": 90
+      }
+    ],
+    "chickpea_flour": [
+      {
+        "label": "cup",
+        "grams": 92
+      }
+    ],
+    "whole_wheat_bread": [
+      {
+        "label": "slice",
+        "grams": 32
+      }
+    ],
+    "white_bread": [
+      {
+        "label": "slice",
+        "grams": 29
+      }
+    ],
+    "boiled_chickpeas": [
+      {
+        "label": "cup",
+        "grams": 164
+      }
+    ],
+    "boiled_kidney_beans": [
+      {
+        "label": "cup",
+        "grams": 177
+      },
+      {
+        "label": "tbsp",
+        "grams": 11
+      }
+    ],
+    "boiled_mung_beans": [
+      {
+        "label": "cup",
+        "grams": 202
+      }
+    ],
+    "boiled_pigeon_peas": [
+      {
+        "label": "cup",
+        "grams": 168
+      }
+    ],
+    "whole_milk": [
+      {
+        "label": "cup",
+        "grams": 244
+      },
+      {
+        "label": "tbsp",
+        "grams": 15
+      }
+    ],
+    "reduced_fat_milk": [
+      {
+        "label": "cup",
+        "grams": 244
+      }
+    ],
+    "firm_tofu": [
+      {
+        "label": "¼ block",
+        "grams": 81
+      },
+      {
+        "label": "cup",
+        "grams": 252
+      }
+    ],
+    "roasted_chicken_breast": [
+      {
+        "label": "½ breast",
+        "grams": 86
+      },
+      {
+        "label": "cup",
+        "grams": 140
+      }
+    ],
+    "cooked_salmon": [
+      {
+        "label": "½ fillet",
+        "grams": 178
+      }
+    ],
+    "raw_egg": [
+      {
+        "label": "medium",
+        "grams": 44
+      },
+      {
+        "label": "cup",
+        "grams": 243
+      },
+      {
+        "label": "large",
+        "grams": 50
+      }
+    ],
+    "almonds": [
+      {
+        "label": "almond",
+        "grams": 1.2
+      },
+      {
+        "label": "cup",
+        "grams": 143
+      }
+    ],
+    "cashews": [
+      {
+        "label": "oz",
+        "grams": 28.4
+      }
+    ],
+    "roasted_peanuts": [
+      {
+        "label": "peanut",
+        "grams": 1
+      },
+      {
+        "label": "cup",
+        "grams": 146
+      }
+    ],
+    "peanut_butter": [
+      {
+        "label": "cup",
+        "grams": 258
+      },
+      {
+        "label": "tbsp",
+        "grams": 16
+      }
+    ],
+    "chia_seeds": [
+      {
+        "label": "oz",
+        "grams": 28.4
+      }
+    ],
+    "flax_seeds": [
+      {
+        "label": "cup",
+        "grams": 168
+      },
+      {
+        "label": "tbsp",
+        "grams": 10.3
+      }
+    ],
+    "boiled_potato": [
+      {
+        "label": "medium",
+        "grams": 167
+      },
+      {
+        "label": "cup",
+        "grams": 156
+      },
+      {
+        "label": "large",
+        "grams": 300
+      }
+    ],
+    "boiled_sweet_potato": [
+      {
+        "label": "medium",
+        "grams": 151
+      }
+    ],
+    "boiled_spinach": [
+      {
+        "label": "cup",
+        "grams": 180
+      }
+    ],
+    "raw_tomato": [
+      {
+        "label": "medium",
+        "grams": 123
+      },
+      {
+        "label": "cup",
+        "grams": 180
+      },
+      {
+        "label": "slice",
+        "grams": 20
+      }
+    ],
+    "raw_onion": [
+      {
+        "label": "medium",
+        "grams": 110
+      },
+      {
+        "label": "cup",
+        "grams": 160
+      },
+      {
+        "label": "tbsp chopped",
+        "grams": 10
+      }
+    ],
+    "raw_carrot": [
+      {
+        "label": "medium",
+        "grams": 61
+      },
+      {
+        "label": "cup chopped",
+        "grams": 128
+      },
+      {
+        "label": "strip medium",
+        "grams": 4
+      }
+    ],
+    "boiled_broccoli": [
+      {
+        "label": "stalk",
+        "grams": 180
+      },
+      {
+        "label": "cup",
+        "grams": 156
+      },
+      {
+        "label": "spear",
+        "grams": 37
+      }
+    ],
+    "boiled_cauliflower": [
+      {
+        "label": "3 flowerets",
+        "grams": 54
+      },
+      {
+        "label": "cup",
+        "grams": 124
+      }
+    ],
+    "raw_cucumber": [
+      {
+        "label": "cucumber",
+        "grams": 301
+      },
+      {
+        "label": "cup slices",
+        "grams": 104
+      }
+    ],
+    "cooked_green_peas": [
+      {
+        "label": "cup",
+        "grams": 160
+      }
+    ],
+    "raw_apple": [
+      {
+        "label": "medium",
+        "grams": 182
+      },
+      {
+        "label": "cup slices",
+        "grams": 109
+      },
+      {
+        "label": "large",
+        "grams": 223
+      }
+    ],
+    "raw_orange": [
+      {
+        "label": "large",
+        "grams": 184
+      },
+      {
+        "label": "cup",
+        "grams": 180
+      },
+      {
+        "label": "small",
+        "grams": 96
+      }
+    ],
+    "raw_mango": [
+      {
+        "label": "cup pieces",
+        "grams": 165
+      }
+    ],
+    "raw_papaya": [
+      {
+        "label": "fruit",
+        "grams": 157
+      },
+      {
+        "label": "cup pieces",
+        "grams": 145
+      }
+    ],
+    "raw_grapes": [
+      {
+        "label": "10 grapes",
+        "grams": 49
+      },
+      {
+        "label": "cup",
+        "grams": 151
+      }
+    ],
+    "raw_strawberries": [
+      {
+        "label": "medium",
+        "grams": 12
+      },
+      {
+        "label": "cup",
+        "grams": 152
+      },
+      {
+        "label": "extra large",
+        "grams": 27
+      }
+    ],
+    "ghee_reference": [
+      {
+        "label": "cup",
+        "grams": 205
+      },
+      {
+        "label": "tbsp",
+        "grams": 12.8
+      }
+    ],
+    "canola_oil": [
+      {
+        "label": "cup",
+        "grams": 218
+      },
+      {
+        "label": "tbsp",
+        "grams": 14
+      }
+    ],
+    "unsalted_butter": [
+      {
+        "label": "pat",
+        "grams": 5
+      },
+      {
+        "label": "cup",
+        "grams": 227
+      },
+      {
+        "label": "tbsp",
+        "grams": 14.2
+      }
+    ],
+    "granulated_sugar": [
+      {
+        "label": "cup",
+        "grams": 200
+      },
+      {
+        "label": "tsp",
+        "grams": 4.2
+      }
+    ],
+    "cumin_seed": [
+      {
+        "label": "tsp",
+        "grams": 2.1
+      }
+    ],
+    "turmeric_powder": [
+      {
+        "label": "tsp",
+        "grams": 3
+      }
+    ],
+    "drinking_water": [
+      {
+        "label": "fl oz",
+        "grams": 29.6
+      }
+    ]
+  }
+}

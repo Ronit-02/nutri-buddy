@@ -1,6 +1,6 @@
 # Meal analysis service
 
-For private remote testing, follow [the Northflank Sandbox setup guide](../docs/NORTHFLANK_SETUP.md). The private `nutri-buddy` repository holds both `backend/` and `mobile/`, but only `backend/` runs in Northflank; `mobile/` becomes the app installed on your phone. `npm --prefix backend run prepare:northflank` generates/reuses ignored local testing tokens; push the original repository root rather than the old backend-only upload folder. No account or service is created by this command.
+For private remote testing, follow [the Northflank Sandbox setup guide](../docs/NORTHFLANK_SETUP.md). The private `nutri-buddy` repository holds both `backend/` and `mobile-v2/`, but only `backend/` runs in Northflank; `mobile/` becomes the app installed on your phone. `npm --prefix backend run prepare:northflank` generates/reuses ignored local testing tokens; push the original repository root rather than the old backend-only upload folder. No account or service is created by this command.
 
 Use Node.js 24. From the workspace root, `npm run dev` starts this server and the web app. `npm start` starts this server and Expo's phone QR flow. `npm run api` starts only this service on port 3001.
 
@@ -31,9 +31,9 @@ Checks from the workspace root:
 ```powershell
 npm run test:backend
 npm --prefix backend run test:live # Explicit real request, using the bundled sample photo
-npm --prefix mobile run test:analysis # Deterministic browser checks with mocked analysis responses
-npm --prefix mobile run test:review # Manual fallback, unfinished inputs, serving math, and readable layouts
-npm --prefix mobile run test:ingredients # Full estimates, ingredient edits, overrides, AI-origin reuse and persistence
+npm --prefix mobile-v2 run test:analysis # Deterministic browser checks with mocked analysis responses
+npm --prefix mobile-v2 run test:review # Manual fallback, unfinished inputs, serving math, and readable layouts
+npm --prefix mobile-v2 run test:ingredients # Full estimates, ingredient edits, overrides, AI-origin reuse and persistence
 ```
 
 The browser check needs the Expo web server running. Physical Android/iPhone permission, camera, local HTTP connectivity and close/reopen checks still require devices. No account, cloud database, cloud photo history, durable analysis job queue, or automatic upload-on-reconnect has been added.

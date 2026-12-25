@@ -8,7 +8,7 @@ const response = { analysis: { provider:'gemini', model:'review-test', analyzedA
     {name:'Rice',foodId:'cooked_white_rice',grams:100,notes:'Confirm cooked weight.'},
   ] }, catalog };
 async function records(page){return page.evaluate(()=>new Promise((resolve,reject)=>{
-  const op=indexedDB.open('nutribuddy',1);op.onerror=()=>reject(op.error);op.onsuccess=()=>{
+  const op=indexedDB.open('nutribuddy-v2');op.onerror=()=>reject(op.error);op.onsuccess=()=>{
     const db=op.result,req=db.transaction('meals').objectStore('meals').getAll();
     req.onsuccess=()=>{resolve(req.result);db.close();};req.onerror=()=>{reject(req.error);db.close();};
   };
@@ -16,7 +16,7 @@ async function records(page){return page.evaluate(()=>new Promise((resolve,rejec
 async function photo(page,name){
   await page.getByRole('button',{name:'Add a meal',exact:true}).first().click();
   const chooser=page.waitForEvent('filechooser');
-  await page.getByRole('button',{name:'Choose photo',exact:true}).click();
+  await page.getByRole('button',{name:'Choose a photo',exact:true}).click();
   await(await chooser).setFiles(path.resolve(__dirname,'../assets/meals/breakfast.jpg'));
   await page.getByRole('textbox',{name:'Meal name',exact:true}).fill(name);
 }
@@ -29,13 +29,13 @@ async function main(){
     const errors=[];let calls=0,fail=false;
     page.on('pageerror',error=>errors.push(error.message));
     const headers={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','content-type':'application/json'};
-    await page.route('**:3001/analyze',route=>{
+    await page.route('**/analyze',route=>{
       if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
       calls++;return route.fulfill({status:fail?503:200,headers,body:JSON.stringify(fail?{code:'PROVIDER_BUSY'}:response)});
     });
-    await page.route('**:3001/foods',route=>route.fulfill({status:fail?503:200,headers,body:JSON.stringify({catalog})}));
-    await page.goto(process.env.PREVIEW_URL||'http://localhost:8081',{waitUntil:'networkidle',timeout:120000});
-    await expect(page.getByText('Daily overview',{exact:true})).toBeVisible();
+    await page.route('**/foods',route=>route.fulfill({status:fail?503:200,headers,body:JSON.stringify({catalog})}));
+    await page.goto(process.env.PREVIEW_URL||'http://localhost:8082',{waitUntil:'networkidle',timeout:120000});
+    await expect(page.getByRole('button',{name:'Home',exact:true})).toBeVisible();
     await photo(page,'Review layout meal');
     await page.getByRole('button',{name:'Analyze meal',exact:true}).click();
     await expect(page.getByText('Needs nutrition',{exact:true})).toBeVisible();
@@ -61,13 +61,13 @@ async function main(){
     await expect(page.getByRole('button',{name:'Finish nutrition',exact:true})).toBeVisible();
     await page.getByRole('button',{name:'Save draft',exact:true}).click();
     await expect(page.getByText('Saved in Nutri Buddy',{exact:true})).toBeVisible();
-    await page.getByRole('button',{name:'Back to overview',exact:true}).click();
+    await page.getByRole('button',{name:'Back to home',exact:true}).click();
     const before=(await records(page))[0];
     assert.equal(before.reviewDraft.rows[0].manual.calories,'250');
     assert.equal(before.reviewDraft.rows[0].manual.servingGrams,'150');
     assert.equal(before.nutritionStatus,'pending');
     await page.reload({waitUntil:'networkidle'});
-    await page.getByRole("button", { name: "Diary", exact: true }).click();
+    await page.getByRole("button", { name: "Meal log", exact: true }).click();
     await page.getByRole('button',{name:'View Review layout meal',exact:true}).click();
     await page.getByRole('button',{name:'Continue draft',exact:true}).click();
     await page.getByRole('button',{name:'Edit food Peanut butter sandwich',exact:true}).click();
@@ -93,7 +93,7 @@ async function main(){
     assert.equal(mixed.items[0].manualNutrition.basisGrams,75);
     assert.equal(mixed.items[0].manualNutrition.sourceNote,'Package label');
     assert.equal('fiber' in mixed.items[0],false);
-    await page.getByRole('button',{name:'Back to overview',exact:true}).click();
+    await page.getByRole('button',{name:'Back to home',exact:true}).click();
     // Reuse a historical food and its actual saved photo, without mutating the old record.
     await photo(page,'Reused lunch');
     await page.getByRole('button',{name:'Analyze meal',exact:true}).click();
@@ -122,7 +122,7 @@ async function main(){
     const saved=await records(page),reused=saved.find(meal=>meal.name==='Reused lunch');
     assert.equal(reused.calories,430);assert.equal(reused.items[0].reusedFrom.mealId,mixed.id);
     assert.deepEqual(saved.find(meal=>meal.id===mixed.id),mixed,'Reusing a food must not alter history');
-    await page.getByRole('button',{name:'Back to overview',exact:true}).click();
+    await page.getByRole('button',{name:'Back to home',exact:true}).click();
     // An offline library and failed model still allow a complete manual meal.
     fail=true;await photo(page,'Manual fallback meal');
     await page.getByRole('button',{name:'Analyze meal',exact:true}).click();

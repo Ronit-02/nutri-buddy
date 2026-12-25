@@ -5,11 +5,11 @@ const button = (page, name) => page.getByRole('button', {name, exact:true});
 const field = (page, name) => page.getByRole('textbox', {name, exact:true});
 const dialog = (page, name, alert = false) => page.getByRole(alert ? 'alertdialog' : 'dialog', {name, exact:true});
 async function meals(page) { return page.evaluate(() => new Promise((resolve,reject) => {
-  const op=indexedDB.open('nutribuddy',1); op.onerror=()=>reject(op.error); op.onsuccess=()=>{const db=op.result,request=db.transaction('meals').objectStore('meals').getAll();request.onsuccess=()=>{resolve(request.result);db.close();};request.onerror=()=>reject(request.error);};
+  const op=indexedDB.open('nutribuddy-v2'); op.onerror=()=>reject(op.error); op.onsuccess=()=>{const db=op.result,request=db.transaction('meals').objectStore('meals').getAll();request.onsuccess=()=>{resolve(request.result);db.close();};request.onerror=()=>reject(request.error);};
 })); }
 async function photo(page, name) {
   await button(page,'Add a meal').first().click(); const chooser=page.waitForEvent('filechooser');
-  await button(page,'Choose photo').click(); await (await chooser).setFiles(path.resolve(__dirname,'../assets/meals/breakfast.jpg'));
+  await button(page,'Choose a photo').click(); await (await chooser).setFiles(path.resolve(__dirname,'../assets/meals/breakfast.jpg'));
   await field(page,'Meal name').fill(name);
 }
 async function main() {
@@ -17,19 +17,19 @@ async function main() {
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}), errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await page.goto(process.env.PREVIEW_URL || 'http://localhost:8081',{waitUntil:'networkidle',timeout:120000});
+    await page.goto(process.env.PREVIEW_URL || 'http://localhost:8082',{waitUntil:'networkidle',timeout:120000});
     // Goal editing is a separate task; cancel and invalid input cannot change saved targets.
-    await button(page,'Profile').click(); await button(page,'Edit goals').click();
+    await button(page,'Profile').click(); await button(page,'Settings').click(); await button(page,'Edit goals').click();
     await expect(dialog(page,'Daily targets')).toBeVisible();
     await field(page,'calories goal').fill('2600'); await button(page,'Cancel goal editing').click();
     await expect(dialog(page,'Daily targets')).toHaveCount(0); await expect(button(page,'Edit goals')).toBeFocused();
-    await expect(page.getByText('2,400 kcal',{exact:true})).toBeVisible();
+    await expect(page.getByText('At least 2,400 kcal',{exact:true})).toBeVisible();
     await button(page,'Edit goals').click(); await field(page,'calories goal').fill('0'); await button(page,'Save goals').click();
     await expect(dialog(page,'Daily targets').getByRole('alert')).toContainText('positive');
     await page.keyboard.press('Escape'); await expect(dialog(page,'Daily targets')).toHaveCount(0);
     await button(page,'Edit goals').click(); await field(page,'calories goal').fill('2600'); await button(page,'Save goals').click();
-    await expect(dialog(page,'Daily targets')).toHaveCount(0); await expect(page.getByText('2,600 kcal',{exact:true})).toBeVisible();
-    await button(page,'Overview').click();
+    await expect(dialog(page,'Daily targets')).toHaveCount(0); await expect(page.getByText('At least 2,600 kcal',{exact:true})).toBeVisible();
+    await button(page,'Home').click();
     // A reference picker overlays the editor instead of inserting another form section.
     await photo(page,'Dialog meal'); await button(page,'Log manually').click();
     await field(page,'Food name').fill('Peanut butter'); await field(page,'Ingredient name').fill('Peanut butter');
@@ -44,9 +44,9 @@ async function main() {
     await reference.click(); await page.getByRole('radio',{name:'Ingredient values per 100 g',exact:true}).click();
     await expect(field(page,'Ingredient calories')).toHaveValue('590'); await expect(field(page,'Calories')).toHaveValue('177');
     await button(page,'Add food to meal').click(); await button(page,'Save draft').click();
-    await expect(page.getByText('Saved in Nutri Buddy',{exact:true})).toBeVisible(); await button(page,'Back to overview').click();
+    await expect(page.getByText('Saved in Nutri Buddy',{exact:true})).toBeVisible(); await button(page,'Back to home').click();
     const original=(await meals(page))[0];
-    await page.getByRole("button", { name: "Diary", exact: true }).click();
+    await page.getByRole("button", { name: "Meal log", exact: true }).click();
     await button(page,'View Dialog meal').click();
     // Destructive confirmation is separate, keyboard trapped, and safe to cancel.
     await button(page,'Remove meal').click(); const confirmation=dialog(page,'Remove meal?',true);

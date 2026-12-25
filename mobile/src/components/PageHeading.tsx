@@ -14,7 +14,7 @@ export function PageHeading({ title, eyebrow, subtitle, compact = false }: { tit
 const s = StyleSheet.create({
   root: { gap: 7, paddingBottom: 2 },
   mobile: { minHeight: 86, paddingBottom: 12, justifyContent: "center" },
-  eyebrow: { fontFamily: f.medium, fontSize: 10, lineHeight: 17, letterSpacing: 0.9, textTransform: "uppercase", color: c.muted },
+  eyebrow: { fontFamily: f.medium, fontSize: 12, lineHeight: 17, letterSpacing: 0.9, textTransform: "uppercase", color: c.muted },
   title: { fontFamily: f.semibold, fontSize: 32, letterSpacing: -1.1, lineHeight: 40, color: c.ink },
   subtitle: { fontFamily: f.regular, fontSize: 13, lineHeight: 21, color: c.muted },
 });

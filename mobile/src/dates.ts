@@ -1,4 +1,5 @@
-import type { Meal } from "./data";
+import { initialGoals, type Goals, type Meal } from "./data";
+import { dayGoalAchieved, defaultGoalSettings, type GoalSettings } from "./goals";
 
 export function localDate(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -46,10 +47,28 @@ export function mealDateTime(day: string, time: string): Date | null {
   return Number.isFinite(date.getTime()) && localDate(date) === day && clockTime(date) === time ? date : null;
 }
 
-export function loggingStats(meals: Meal[], today: string) {
-  const dates = new Set(meals
-    .filter((meal) => meal.nutritionStatus !== "pending" && meal.localDate <= today)
-    .map((meal) => meal.localDate));
+export function loggingStats(meals: Meal[], today: string, goals: Goals = initialGoals, settings: GoalSettings = defaultGoalSettings) {
+  const byDate = new Map<string, Meal[]>();
+  for (const meal of meals) {
+    if (meal.localDate > today) continue;
+    const group = byDate.get(meal.localDate) ?? [];
+    group.push(meal); byDate.set(meal.localDate, group);
+  }
+  const dates = new Set([...byDate].filter(([, entries]) => dayGoalAchieved(entries, goals, settings)).map(([date]) => date));
+  // A logged day has at least one meal with finished nutrition; drafts and samples do not count.
+  const loggedDates = new Set([...byDate].filter(([, entries]) => entries.some(countsAsLogged)).map(([date]) => date));
+  const goal = runs(dates, today), logged = runs(loggedDates, today);
+  // Goal-achieved days among the last seven, today included.
+  const onTarget = Array.from({ length: 7 }, (_, index) => shiftDate(today, -index)).filter(date => dates.has(date)).length;
+  return { current: goal.current, longest: goal.longest, dates, logged: { ...logged, dates: loggedDates }, onTarget };
+}
+
+function countsAsLogged(meal: Meal): boolean {
+  return meal.nutritionStatus !== "pending" && meal.nutritionStatus !== "sample" && !meal.sampleImage;
+}
+
+// Current run ends today, or yesterday while today is still open; longest is the best run ever.
+function runs(dates: Set<string>, today: string) {
   let current = 0;
   let day = dates.has(today) ? today : shiftDate(today, -1);
   while (dates.has(day)) {
@@ -64,5 +83,5 @@ export function loggingStats(meals: Meal[], today: string) {
     longest = Math.max(longest, run);
     previous = date;
   }
-  return { current, longest, dates };
+  return { current, longest };
 }

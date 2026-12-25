@@ -4,28 +4,28 @@ The private `nutri-buddy` GitHub repository contains all source code. `backend/`
 
 Follow [the full setup guide](../docs/NORTHFLANK_SETUP.md).
 
-| Northflank setting | Value |
-| --- | --- |
-| Service name | `nutri-buddy-api` |
-| Repository / branch | `nutri-buddy` / `main` |
-| Dockerfile | `/backend/Dockerfile` |
-| Build context | `/backend` |
-| Public HTTP container port | `3001` |
-| HTTP health path | `/health` |
-| Instances | `1` |
+| Northflank setting         | Value                  |
+| -------------------------- | ---------------------- |
+| Service name               | `nutri-buddy-api`      |
+| Repository / branch        | `nutri-buddy` / `main` |
+| Dockerfile                 | `/backend/Dockerfile`  |
+| Build context              | `/backend`             |
+| Public HTTP container port | `3001`                 |
+| HTTP health path           | `/health`              |
+| Instances                  | `1`                    |
 
 Set these as backend **runtime** variables:
 
-| Variable | Value |
-| --- | --- |
-| `ANALYSIS_ACCESS_MODE` | `sandbox` |
-| `ANALYSIS_ACCESS_TOKEN` | Generated token in ignored `.deployment/northflank-testing.env` |
-| `GEMINI_API_KEY` | Existing key from ignored `backend/.env` |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
-| `ANALYSIS_HOURLY_LIMIT` | `10` |
-| `HOST` | `0.0.0.0` |
-| `PORT` | `3001` |
-| `ANALYSIS_ALLOWED_ORIGINS` | Blank for native phone apps |
+| Variable                   | Value                                                           |
+| -------------------------- | --------------------------------------------------------------- |
+| `ANALYSIS_ACCESS_MODE`     | `sandbox`                                                       |
+| `ANALYSIS_ACCESS_TOKEN`    | Generated token in ignored `.deployment/northflank-testing.env` |
+| `GEMINI_API_KEY`           | Existing key from ignored `backend/.env`                        |
+| `GEMINI_MODEL`             | `gemini-3.5-flash-lite`                                         |
+| `ANALYSIS_HOURLY_LIMIT`    | `10`                                                            |
+| `HOST`                     | `0.0.0.0`                                                       |
+| `PORT`                     | `3001`                                                          |
+| `ANALYSIS_ALLOWED_ORIGINS` | Blank for native phone apps                                     |
 
 `/health` is public and makes no Gemini call. Expect `configured: true` and `accessMode: "sandbox"`. `/foods` and `/analyze` require a bearer token supplied by the private mobile app. The Gemini key remains on the backend. Request counters are process-local, reset on restart and are not financial caps.
 

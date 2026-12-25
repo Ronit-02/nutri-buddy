@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { MotionPressable as Pressable } from "./Motion";
 import { colors as c, fonts as f } from "../theme";
 import { useDialogs } from "./DialogHost";
 
@@ -23,6 +24,6 @@ export function ConfirmAction({ confirmLabel, pendingLabel, onConfirm, errorMess
   </View>;
 }
 const s = StyleSheet.create({
-  actions: { flexDirection: "row", gap: 10, marginTop: 3 }, button: { flex: 1, minHeight: 49, paddingHorizontal: 10, paddingVertical: 12, borderRadius: 9, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }, cancel: { borderWidth: 1, borderColor: "#CCD9CB", backgroundColor: c.paper }, remove: { backgroundColor: "#A2453C" }, disabled: { opacity: 0.55 },
+  actions: { flexDirection: "row", gap: 10, marginTop: 3 }, button: { flex: 1, minHeight: 49, paddingHorizontal: 10, paddingVertical: 12, borderRadius: 9, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }, cancel: { borderWidth: 1, borderColor: "#E8E8E5", backgroundColor: c.paper }, remove: { backgroundColor: "#A2453C" }, disabled: { opacity: 0.55 },
   cancelText: { fontFamily: f.semibold, fontSize: 13, color: c.ink }, removeText: { fontFamily: f.semibold, fontSize: 13, color: c.paper, flexShrink: 1, textAlign: "center" }, error: { fontFamily: f.regular, fontSize: 13, lineHeight: 20, color: c.danger },
 });

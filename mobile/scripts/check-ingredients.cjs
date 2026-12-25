@@ -2,10 +2,10 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {chromium,expect}=require('@playwright/test');
 const fixture=require('../../backend/test/fixtures/ingredient-meal.json');
-async function meals(page){return page.evaluate(()=>new Promise((resolve,reject)=>{const op=indexedDB.open('nutribuddy',1);op.onerror=()=>reject(op.error);op.onsuccess=()=>{const db=op.result,req=db.transaction('meals').objectStore('meals').getAll();req.onsuccess=()=>{resolve(req.result);db.close();};req.onerror=()=>reject(req.error);};}));}
+async function meals(page){return page.evaluate(()=>new Promise((resolve,reject)=>{const op=indexedDB.open('nutribuddy-v2');op.onerror=()=>reject(op.error);op.onsuccess=()=>{const db=op.result,req=db.transaction('meals').objectStore('meals').getAll();req.onsuccess=()=>{resolve(req.result);db.close();};req.onerror=()=>reject(req.error);};}));}
 const field=(page,name)=>page.getByRole('textbox',{name,exact:true});
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
-async function addPhoto(page,name){await page.getByRole('button',{name:'Add a meal',exact:true}).first().click();const chooser=page.waitForEvent('filechooser');await button(page,'Choose photo').click();await(await chooser).setFiles(path.resolve(__dirname,'../assets/meals/breakfast.jpg'));await field(page,'Meal name').fill(name);}
+async function addPhoto(page,name){await page.getByRole('button',{name:'Add a meal',exact:true}).first().click();const chooser=page.waitForEvent('filechooser');await button(page,'Choose a photo').click();await(await chooser).setFiles(path.resolve(__dirname,'../assets/meals/breakfast.jpg'));await field(page,'Meal name').fill(name);}
 async function shot(page,name){await page.screenshot({path:path.resolve(__dirname,`../../test-results/screenshots/ai-${name}.png`)});}
 async function main(){
   const {validateAnalysis}=await import('../../backend/src/analysis.mjs');
@@ -16,10 +16,10 @@ async function main(){
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
     const errors=[];let calls=0;page.on('pageerror',e=>errors.push(e.message));
     const headers={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','content-type':'application/json'};
-    await page.route('**:3001/analyze',route=>{if(route.request().method==='OPTIONS')return route.fulfill({status:204,headers});calls++;return route.fulfill({status:200,headers,body:JSON.stringify({analysis,catalog:[]})});});
-    await page.route('**:3001/foods',route=>route.fulfill({status:200,headers,body:JSON.stringify({catalog:[]})}));
-    await page.goto(process.env.PREVIEW_URL||'http://localhost:8081',{waitUntil:'networkidle',timeout:120000});
-    await expect(page.getByText('Daily overview',{exact:true})).toBeVisible();
+    await page.route('**/analyze',route=>{if(route.request().method==='OPTIONS')return route.fulfill({status:204,headers});calls++;return route.fulfill({status:200,headers,body:JSON.stringify({analysis,catalog:[]})});});
+    await page.route('**/foods',route=>route.fulfill({status:200,headers,body:JSON.stringify({catalog:[]})}));
+    await page.goto(process.env.PREVIEW_URL||'http://localhost:8082',{waitUntil:'networkidle',timeout:120000});
+    await expect(page.getByRole('button',{name:'Home',exact:true})).toBeVisible();
     await addPhoto(page,'Ingredient test meal');
     await expect(button(page,'Save draft')).toBeVisible();
     await expect(button(page,'Save meal')).toHaveCount(0);
@@ -62,13 +62,13 @@ async function main(){
     await button(page,'Save changes').click();
     await button(page,'Save draft').click();
     await expect(page.getByText('Saved in Nutri Buddy',{exact:true})).toBeVisible();
-    await button(page,'Back to overview').click();
+    await button(page,'Back to home').click();
     const draft=(await meals(page))[0];
     assert.equal(draft.nutritionStatus,'pending');assert.equal(draft.reviewDraft.rows[0].manual.calories,'500');
     assert.equal(draft.reviewDraft.rows[0].recipe.ingredients[1].grams,20);
     assert.equal(calls,1);
     await page.reload({waitUntil:'networkidle'});
-    await page.getByRole("button", { name: "Diary", exact: true }).click();
+    await page.getByRole("button", { name: "Meal log", exact: true }).click();
     await button(page,'View Ingredient test meal').click();
     await button(page,'Continue draft').click();
     await button(page,'Edit food Peanut butter sandwich').click();
@@ -108,7 +108,7 @@ async function main(){
     assert.equal(first.items[0].recipe.model,'ingredient-test');assert.equal(first.items[0].recipe.edited,true);
     assert.equal(first.items[0].manualNutrition,undefined);
     assert.equal(first.analysis.schemaVersion,2);
-    await button(page,'Back to overview').click();
+    await button(page,'Back to home').click();
     // Reusing a model estimate retains AI provenance and never invokes Gemini again.
     await addPhoto(page,'Reused AI meal');
     await button(page,'Log manually').click();

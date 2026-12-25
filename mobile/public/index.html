@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <!-- Startup logo: shown from the first paint until the app takes over (React replaces #root). Same geometry, size and
+         2.4 s sprout as LoadingMark in src/components/Loading.tsx, which continues from window.__nbSproutStart. -->
+    <style id="nb-startup">
+      /* The app removes the default 8 px body margin once it runs; remove it now so the mark does not jump at hand-over. */
+      body{margin:0}
+      .nb-boot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#FFFFFF}
+      /* 60 px: the size of a phone home-screen icon; the app logo uses the same size. */
+      .nb-boot svg{width:60px;height:60px;display:block}
+      .nb-boot .gap{height:20px}
+      .nb-glyph{animation:nb-fade 2.4s linear infinite}
+      .nb-n{stroke-dasharray:123.8 123.8;stroke-dashoffset:0;animation:nb-draw 2.4s linear infinite}
+      .nb-leaf{transform-box:view-box;transform-origin:62.16px 28.72px;animation:nb-leaf 2.4s linear infinite}
+      @keyframes nb-draw{0%{stroke-dashoffset:123.8;animation-timing-function:cubic-bezier(.6,0,.3,1)}45%,100%{stroke-dashoffset:0}}
+      @keyframes nb-leaf{0%,40%{transform:scale(0);animation-timing-function:cubic-bezier(.3,1.4,.5,1)}62%,100%{transform:scale(1)}}
+      @keyframes nb-fade{0%{opacity:0}12%,86%{opacity:1}100%{opacity:0}}
+      @media (prefers-reduced-motion: reduce){.nb-glyph,.nb-n,.nb-leaf{animation:none}}
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"><div class="nb-boot" role="progressbar" aria-label="Opening Nutri Buddy">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="22.5" fill="#FFB58A"/>
+        <g class="nb-glyph">
+          <g transform="translate(12 8.2) scale(0.76)"><path class="nb-n" d="M32 80V47C32 36 40 30 50 30S68 36 68 47V80" fill="none" stroke="#242424" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="nb-leaf"><g transform="translate(12 8.2) scale(0.76)"><path d="M66 27C66 16 74 10 86 10C86 21 79 28 66 27Z" fill="#242424"/></g></g>
+        </g>
+      </svg>
+      <div class="gap"></div>
+    </div></div>
+    <script>window.__nbSproutStart = Date.now();</script>
+  </body>
+</html>

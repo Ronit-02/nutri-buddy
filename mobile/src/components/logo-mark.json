@@ -1,0 +1,25 @@
+{
+ "_about": "Nutri Buddy v2 logo: option B exactly as approved on design-preview/logo-v2-options.html. 'n' is a centre-line path stroked at 'stroke' with round caps and joins; 'leaf' is filled. The n is centred in the tile and the leaf hangs off its shoulder. 'transform' places it in a 100-unit tile with the n's body optically centred (equal space above and below the n, the leaf rising above it), padding fix C approved on design-preview/logo-padding; 'transformSmall' is the same so proportions match at every size. leafBase is where the leaf meets the n (sway pivot). nLength is the n path's length, used to draw it on in the loading animation.",
+ "n": "M32 80V47C32 36 40 30 50 30S68 36 68 47V80",
+ "stroke": 13,
+ "leaf": "M66 27C66 16 74 10 86 10C86 21 79 28 66 27Z",
+ "leafBase": [
+  66,
+  27
+ ],
+ "transform": "translate(12 8.2) scale(0.76)",
+ "translate": [
+  12,
+  8.2
+ ],
+ "scale": 0.76,
+ "transformSmall": "translate(12 8.2) scale(0.76)",
+ "translateSmall": [
+  12,
+  8.2
+ ],
+ "scaleSmall": 0.76,
+ "tileRadius": 22.5,
+ "tileRadiusSmall": 28.6,
+ "nLength": 121.8
+}

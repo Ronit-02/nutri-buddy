@@ -292,7 +292,7 @@
     {
       "id": "plain_chapati",
       "name": "Chapati / roti, commercial plain",
-      "notes": "USDA commercially prepared plain chapati; homemade flour, oil and water may differ.",
+      "notes": "Commercially prepared plain chapati; homemade flour, oil and water may differ.",
       "aliases": [
         "chapati",
         "roti",
@@ -1182,7 +1182,7 @@
     {
       "id": "ghee_reference",
       "name": "Ghee / anhydrous butter oil",
-      "notes": "USDA anhydrous butter oil reference; check your ghee label. Avoid double-counting cooking fat.",
+      "notes": "Anhydrous butter oil reference; check your ghee label. Avoid double-counting cooking fat.",
       "aliases": [
         "ghee",
         "clarified butter"

@@ -1,4 +1,5 @@
 import { emptySnapshot, mealRecord, normalizePreferences, restoreMeal, validateSnapshot, validateWater } from "./model";
+import { validateTrackerDay, type TrackerDay } from "../trackers";
 import type { MealRecord, TrackerStore } from "./model";
 
 let opening: Promise<TrackerStore> | undefined;
@@ -30,13 +31,15 @@ function photoUrl(id: string, photo: Blob) {
 export function openTrackerStore(): Promise<TrackerStore> {
   if (!opening) {
     opening = (async () => {
-      const operation = indexedDB.open("nutribuddy", 1);
+      // Version 2 adds the trackers store; existing stores are kept as they are.
+      const operation = indexedDB.open("nutribuddy-v2", 2);
       operation.onupgradeneeded = () => {
-        const db = operation.result;
-        db.createObjectStore("meals", { keyPath: "id" });
-        db.createObjectStore("photos");
-        db.createObjectStore("settings");
-        db.createObjectStore("hydration");
+        const db = operation.result, has = (name: string) => db.objectStoreNames.contains(name);
+        if (!has("meals")) db.createObjectStore("meals", { keyPath: "id" });
+        if (!has("photos")) db.createObjectStore("photos");
+        if (!has("settings")) db.createObjectStore("settings");
+        if (!has("hydration")) db.createObjectStore("hydration");
+        if (!has("trackers")) db.createObjectStore("trackers");
       };
       const db = await request(operation);
       db.onversionchange = () => { db.close(); opening = undefined; };
@@ -49,9 +52,9 @@ export function openTrackerStore(): Promise<TrackerStore> {
       const store: TrackerStore = {
         async load() {
           const state = emptySnapshot();
-          const transaction = db.transaction(["meals", "photos", "settings", "hydration"], "readonly");
+          const transaction = db.transaction(["meals", "photos", "settings", "hydration", "trackers"], "readonly");
           const done = committed(transaction);
-          const [records, photos, photoKeys, goals, preferences, water, waterKeys] = await Promise.all([
+          const [records, photos, photoKeys, goals, preferences, water, waterKeys, trackers, trackerKeys] = await Promise.all([
             request(transaction.objectStore("meals").getAll()) as Promise<MealRecord[]>,
             request(transaction.objectStore("photos").getAll()) as Promise<Blob[]>,
             request(transaction.objectStore("photos").getAllKeys()),
@@ -59,6 +62,8 @@ export function openTrackerStore(): Promise<TrackerStore> {
             request(transaction.objectStore("settings").get("preferences")),
             request(transaction.objectStore("hydration").getAll()) as Promise<number[]>,
             request(transaction.objectStore("hydration").getAllKeys()),
+            request(transaction.objectStore("trackers").getAll()) as Promise<TrackerDay[]>,
+            request(transaction.objectStore("trackers").getAllKeys()),
           ]);
           await done;
           const photoMap = new Map(photoKeys.map((key, index) => [String(key), photos[index]]));
@@ -69,6 +74,7 @@ export function openTrackerStore(): Promise<TrackerStore> {
           state.goals = goals ?? state.goals;
           state.preferences = preferences ?? state.preferences;
           state.waterByDate = Object.fromEntries(waterKeys.map((key, index) => [String(key), water[index]]));
+          state.trackersByDate = Object.fromEntries(trackerKeys.map((key, index) => [String(key), trackers[index]]));
           return validateSnapshot(state);
         },
         async saveMeal(meal) {
@@ -106,7 +112,21 @@ export function openTrackerStore(): Promise<TrackerStore> {
           photoUrls.delete(id);
         },
         saveGoals: (goals) => write("settings", "goals", goals),
+        async saveConfiguration(goals, preferences) {
+          validateSnapshot({ ...emptySnapshot(), goals, preferences });
+          const tx = db.transaction('settings', 'readwrite'), done = committed(tx);
+          tx.objectStore('settings').put(goals, 'goals');
+          tx.objectStore('settings').put(normalizePreferences(preferences), 'preferences');
+          await done;
+        },
         saveWater: async (date, glasses) => { validateWater(date, glasses); await write("hydration", date, glasses); },
+        saveTrackerDay: async (date, day) => {
+          validateTrackerDay(date, day);
+          if (Object.keys(day).length) { await write("trackers", date, day); return; }
+          const transaction = db.transaction("trackers", "readwrite"), done = committed(transaction);
+          transaction.objectStore("trackers").delete(date);
+          await done;
+        },
         savePreferences: async (preferences) => { await write("settings", "preferences", normalizePreferences(preferences)); },
       };
       return store;

@@ -1,9 +1,10 @@
 {
-  "name": "nutri-buddy",
-  "version": "1.0.0",
+  "name": "nutri-buddy-v2",
+  "version": "2.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/outfit": "^0.4.3",
     "expo": "~58.1.4",
     "expo-constants": "~58.0.16",
     "expo-file-system": "~58.0.18",
@@ -32,12 +33,14 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start --offline",
+    "start": "expo start --offline --port 8082",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web --offline",
+    "web": "expo start --web --offline --port 8082",
     "typecheck": "tsc --noEmit",
-    "build:web": "expo export --platform web",
+    "build:web": "expo export --platform web && node scripts/check-production.cjs dist",
+    "check:production": "expo export --platform all --output-dir dist-production-check && node scripts/check-production.cjs dist-production-check",
+    "eas-build-post-install": "npm run check:production",
     "lint": "expo lint",
     "test:storage": "node --test scripts/check-storage.cjs",
     "test:persistence": "node scripts/check-persistence.cjs",
@@ -47,10 +50,12 @@
     "test:review": "node scripts/check-review.cjs",
     "test:ingredients": "node scripts/check-ingredients.cjs",
     "test:dialogs": "node scripts/check-dialogs.cjs",
-    "test:studio": "node scripts/check-studio.cjs",
     "test:meals": "node scripts/check-meal-editing.cjs",
     "test:reminders": "node --test scripts/check-reminders.cjs scripts/check-notification-adapter.cjs",
-    "test:coverage": "node scripts/check-food-coverage.cjs"
+    "test:coverage": "node scripts/check-food-coverage.cjs",
+    "test:v2": "node scripts/check-v2.cjs",
+    "test:refinements": "node scripts/check-refinements.cjs",
+    "test:logging": "node scripts/check-logging.cjs"
   },
   "private": true
 }

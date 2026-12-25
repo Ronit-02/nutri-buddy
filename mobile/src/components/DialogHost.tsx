@@ -1,7 +1,9 @@
 import React, { createContext, forwardRef, useCallback, useContext, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import { MotionPressable as Pressable, MotionView } from "./Motion";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors as c, fonts as f } from "../theme";
+import { AppIcon } from "./AppIcon";
 
 type DialogSpec = { title: string; description?: string; kind?: "dialog" | "alertdialog"; content: React.ReactNode; initialFocusLabel?: string; onDismiss?: () => void };
 type ActiveDialog = DialogSpec & { id: number };
@@ -84,20 +86,21 @@ function DialogLayer({ spec, background, onDismiss, onEscape }: { spec: ActiveDi
       if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
   }, [background, onEscape, spec.initialFocusLabel]);
-  return <KeyboardAvoidingView style={[s.overlay, { paddingTop: Math.max(24, insets.top + 12), paddingBottom: Math.max(24, insets.bottom + 12) }]} behavior={Platform.OS === "ios" ? "padding" : Platform.OS === "android" ? "height" : undefined}>
+  return <KeyboardAvoidingView style={[s.overlay, { paddingTop: Math.max(24, insets.top + 12) }]} behavior={Platform.OS === "ios" ? "padding" : Platform.OS === "android" ? "height" : undefined}>
     <Pressable accessibilityRole="button" accessibilityLabel={`Dismiss ${spec.title.toLowerCase()}`} onPress={onDismiss} style={StyleSheet.absoluteFill} />
     <View ref={content} style={s.card} accessibilityViewIsModal
       {...(Platform.OS === "web" ? { role: spec.kind ?? "dialog", "aria-modal": true, "aria-label": spec.title, "aria-describedby": spec.description ? descriptionId : undefined, tabIndex: -1 } : {})}>
-      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={s.content}>
-        <Text accessibilityRole="header" style={s.title}>{spec.title}</Text>
+      <MotionView style={{ flexShrink: 1 }}><ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={[s.content, { paddingBottom: Math.max(24, insets.bottom + 12) }]}>
+        <View style={s.header}><Text accessibilityRole="header" style={[s.title, { flex: 1 }]}>{spec.title}</Text><Pressable accessibilityRole="button" accessibilityLabel={"Close " + spec.title} onPress={onDismiss} style={s.close}><AppIcon name="close" size={20} color={c.muted} /></Pressable></View>
         {spec.description && <Text nativeID={descriptionId} style={s.description}>{spec.description}</Text>}
         {spec.content}
-      </ScrollView>
+      </ScrollView></MotionView>
     </View>
   </KeyboardAvoidingView>;
 }
 const s = StyleSheet.create({
-  host: { flex: 1, minHeight: 0 }, overlay: { ...StyleSheet.absoluteFill, zIndex: 100, backgroundColor: "#17221B99", alignItems: "center", justifyContent: "center", paddingHorizontal: 22 },
-  card: { width: "100%", maxWidth: 400, maxHeight: "100%", borderRadius: 18, backgroundColor: c.paper, overflow: "hidden" }, content: { padding: 22, gap: 16 },
+  host: { flex: 1, minHeight: 0 }, overlay: { ...StyleSheet.absoluteFill, zIndex: 100, backgroundColor: "#18181866", alignItems: "center", justifyContent: "flex-end" },
+  card: { width: "100%", maxWidth: 600, maxHeight: "100%", borderTopLeftRadius: 26, borderTopRightRadius: 26, backgroundColor: c.paper, overflow: "hidden" }, content: { padding: 20, gap: 16 },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }, close: { width: 40, height: 40, alignItems: "center", justifyContent: "center" },
   title: { fontFamily: f.semibold, fontSize: 23, lineHeight: 30, letterSpacing: -0.5, color: c.ink }, description: { fontFamily: f.regular, fontSize: 14, lineHeight: 22, color: c.secondary },
 });
